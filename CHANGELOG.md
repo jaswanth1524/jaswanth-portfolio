@@ -6,6 +6,10 @@ All notable changes to this portfolio project will be documented here.
 
 ### Added
 
+- Added active navigation highlighting with the clay/orange UI treatment for clicked and currently visible sections.
+- Made navigation highlighting respond immediately on click and update faster while scrolling.
+- Improved responsiveness for tablet/mobile navigation, hero highlight cards, hero metrics, certification metadata, experience cards, project grids, and contact cards.
+- Improved the portfolio UI on branch `ui-changes` with a stronger hero hierarchy, polished navigation, cleaner responsive spacing, redesigned skill cards, and more scannable project cards.
 - Updated portfolio content from `Profile-5.pdf`, including real LinkedIn, email, education, certifications, work experience, project outcomes, and honors.
 - Expanded the certifications section with issued dates, expiration dates, credential IDs, skills, and future credential-link support.
 - Added credential links for all seven certifications.
@@ -34,4 +38,7 @@ All notable changes to this portfolio project will be documented here.
 - Re-ran `npm run build` after certification updates.
 - Re-ran `npm run build` after adding certification credential links.
 - Re-ran `npm run build` after updating GitHub and resume download links.
+- Re-ran `npm run build` after the UI polish pass on branch `ui-changes`.
+- Re-ran `npm run build` after active navigation and responsiveness updates.
+- Re-ran `npm run build` after improving nav highlight responsiveness.
 - Removed the old placeholder resume summary text file from `public/`.

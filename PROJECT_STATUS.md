@@ -24,6 +24,10 @@
 - Email, LinkedIn, education, certifications, experience, projects, and honors are populated from the profile PDF.
 - Certifications include issued dates, expiration dates, credential IDs, skills, and credential URLs.
 - GitHub contact points to `https://github.com/jaswanth1524`.
+- UI polish on branch `ui-changes` improved the hero section, navigation treatment, responsive spacing, skill cards, metric cards, and project cards.
+- Top navigation now highlights the clicked/current section with the clay/orange treatment.
+- Navigation highlight behavior now updates immediately on click and uses a faster scroll-position tracker.
+- Tablet and mobile responsiveness has been improved across nav, hero, certifications, experience, projects, and contact sections.
 
 ## Verification
 
@@ -38,6 +42,8 @@ npm install
 ```bash
 npm run build
 ```
+
+- Latest production build passed after improving nav highlight responsiveness.
 
 ## Known Constraints
 

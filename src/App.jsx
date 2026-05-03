@@ -10,7 +10,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CertificationCard from "./components/CertificationCard.jsx";
 import ContactCard from "./components/ContactCard.jsx";
 import DataSystemVisual from "./components/DataSystemVisual.jsx";
@@ -37,24 +37,104 @@ const skillIcons = [Brain, Database, BarChart3, Cloud];
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const manualActiveUntil = useRef(0);
+
+  useEffect(() => {
+    const sectionIds = navItems.map(([, id]) => id);
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    let frameId = 0;
+
+    const setFromHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (sectionIds.includes(hash)) {
+        manualActiveUntil.current = performance.now() + 900;
+        setActiveSection(hash);
+      }
+    };
+
+    const updateActiveFromScroll = () => {
+      frameId = 0;
+
+      if (performance.now() < manualActiveUntil.current) {
+        return;
+      }
+
+      const activationLine = window.innerHeight * 0.28;
+      let current = sections[0];
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= activationLine) {
+          current = section;
+        }
+      }
+
+      if (current?.id) {
+        setActiveSection((previous) => (previous === current.id ? previous : current.id));
+      }
+    };
+
+    const requestActiveUpdate = () => {
+      if (!frameId) {
+        frameId = window.requestAnimationFrame(updateActiveFromScroll);
+      }
+    };
+
+    setFromHash();
+    requestActiveUpdate();
+
+    window.addEventListener("scroll", requestActiveUpdate, { passive: true });
+    window.addEventListener("resize", requestActiveUpdate);
+    window.addEventListener("hashchange", setFromHash);
+
+    return () => {
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+      window.removeEventListener("scroll", requestActiveUpdate);
+      window.removeEventListener("resize", requestActiveUpdate);
+      window.removeEventListener("hashchange", setFromHash);
+    };
+  }, []);
 
   const closeMenu = () => setIsOpen(false);
 
+  const handleNavClick = (id) => {
+    manualActiveUntil.current = performance.now() + 900;
+    setActiveSection(id);
+    closeMenu();
+  };
+
+  const navLinkClass = (id, isMobile = false) => {
+    const isActive = activeSection === id;
+    const base = isMobile
+      ? "rounded-md px-3 py-2 text-sm font-semibold transition"
+      : "rounded-full px-3 py-2 text-sm font-semibold transition";
+
+    return isActive
+      ? `${base} border border-clay/25 bg-clay/12 text-clay shadow-sm`
+      : `${base} text-graphite hover:bg-clay/10 hover:text-clay`;
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b border-moss/10 bg-pearl/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-moss/10 bg-pearl/92 backdrop-blur">
       <nav
-        className="mx-auto flex min-h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8"
+        className="mx-auto flex min-h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8"
         aria-label="Primary navigation"
       >
         <a href="#home" className="text-base font-semibold text-ink">
           Jaswanth Mithireddy
         </a>
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden max-w-[calc(100%-16rem)] items-center gap-1 overflow-x-auto rounded-full border border-moss/10 bg-white/70 p-1 shadow-sm xl:flex">
           {navItems.map(([label, id]) => (
             <a
               key={id}
               href={`#${id}`}
-              className="text-sm font-medium text-graphite transition hover:text-moss"
+              className={navLinkClass(id)}
+              aria-current={activeSection === id ? "page" : undefined}
+              onClick={() => handleNavClick(id)}
             >
               {label}
             </a>
@@ -62,7 +142,7 @@ function Header() {
         </div>
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-md border border-moss/15 text-ink lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-md border border-moss/15 text-ink xl:hidden"
           onClick={() => setIsOpen((current) => !current)}
           aria-label="Toggle navigation"
           aria-expanded={isOpen}
@@ -71,14 +151,15 @@ function Header() {
         </button>
       </nav>
       {isOpen ? (
-        <div className="border-t border-moss/10 bg-pearl px-5 py-4 lg:hidden">
-          <div className="mx-auto grid max-w-6xl gap-3">
+        <div className="border-t border-moss/10 bg-pearl px-5 py-4 shadow-soft xl:hidden">
+          <div className="mx-auto grid max-w-7xl gap-2">
             {navItems.map(([label, id]) => (
               <a
                 key={id}
                 href={`#${id}`}
-                className="rounded-md px-2 py-2 text-sm font-medium text-graphite hover:bg-linen hover:text-moss"
-                onClick={closeMenu}
+                className={navLinkClass(id, true)}
+                aria-current={activeSection === id ? "page" : undefined}
+                onClick={() => handleNavClick(id)}
               >
                 {label}
               </a>
@@ -93,7 +174,7 @@ function Header() {
 function Hero() {
   return (
     <section id="home" className="hero-surface overflow-hidden border-b border-moss/10">
-      <div className="mx-auto grid min-h-[76vh] w-full max-w-6xl items-center gap-10 px-5 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.04fr_0.96fr] lg:px-8">
+      <div className="mx-auto grid min-h-[78vh] w-full max-w-7xl items-center gap-10 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:px-8 lg:py-20">
         <div className="max-w-3xl">
           <div className="mb-5 flex flex-wrap gap-2">
             {portfolio.roles.map((role) => (
@@ -102,21 +183,24 @@ function Hero() {
               </Pill>
             ))}
           </div>
-          <h1 className="text-4xl font-semibold leading-tight text-ink sm:text-6xl">
+          <h1 className="max-w-2xl text-4xl font-semibold leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
             {portfolio.owner}
           </h1>
           <p className="mt-3 text-sm font-semibold uppercase text-moss">
             {portfolio.location}
           </p>
-          <p className="mt-5 max-w-2xl text-xl leading-8 text-graphite">
+          <p className="mt-6 max-w-2xl text-xl leading-8 text-graphite sm:text-2xl sm:leading-9">
             {portfolio.headline}
           </p>
-          <p className="mt-5 max-w-2xl leading-7 text-graphite">
+          <p className="mt-5 max-w-2xl leading-7 text-graphite sm:text-lg sm:leading-8">
             {portfolio.summary}
           </p>
-          <ul className="mt-6 grid max-w-2xl gap-3 text-sm font-medium text-graphite sm:grid-cols-3">
+          <ul className="mt-6 grid max-w-2xl gap-3 text-sm font-medium text-graphite md:grid-cols-3">
             {portfolio.heroHighlights.map((highlight) => (
-              <li key={highlight} className="flex items-start gap-2">
+              <li
+                key={highlight}
+                className="flex min-h-16 items-start gap-3 rounded-lg border border-moss/10 bg-white/75 p-3 shadow-sm backdrop-blur"
+              >
                 <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-clay" />
                 <span>{highlight}</span>
               </li>
@@ -125,20 +209,35 @@ function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="#projects"
-              className="inline-flex min-h-12 items-center justify-center rounded-md bg-pine px-5 text-sm font-semibold text-white transition hover:bg-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
+              className="inline-flex min-h-12 items-center justify-center rounded-md bg-pine px-6 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
             >
               View Projects
             </a>
             <a
               href="#resume"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-moss/20 bg-white px-5 text-sm font-semibold text-ink transition hover:border-moss/50 hover:text-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-moss/20 bg-white px-6 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-moss/50 hover:text-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
             >
               <Download aria-hidden="true" size={18} />
               Resume Download
             </a>
           </div>
+          <div className="mt-8 grid max-w-2xl overflow-hidden rounded-lg border border-moss/15 bg-white/80 shadow-sm backdrop-blur md:grid-cols-3">
+            {portfolio.metrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="border-b border-moss/10 p-4 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
+              >
+                <p className="text-2xl font-semibold text-pine">{metric.value}</p>
+                <p className="mt-1 text-xs font-semibold uppercase leading-5 text-graphite">
+                  {metric.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-        <DataSystemVisual />
+        <div className="lg:pl-4">
+          <DataSystemVisual />
+        </div>
       </div>
     </section>
   );
@@ -147,13 +246,13 @@ function Hero() {
 function AboutSection() {
   return (
     <Section id="about" eyebrow="About" title="Production-minded data and AI work">
-      <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="grid gap-8 xl:grid-cols-[1.15fr_0.85fr]">
         <div className="grid gap-5 text-lg leading-8 text-graphite">
           {portfolio.about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+        <div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-1">
           {portfolio.metrics.map((metric) => (
             <MetricCard key={metric.label} {...metric} />
           ))}
@@ -166,7 +265,7 @@ function AboutSection() {
 function SkillsSection() {
   return (
     <Section id="skills" eyebrow="Technical Skills" title="Tools for reliable data products">
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         {portfolio.skills.map((group, index) => (
           <SkillGroup
             key={group.title}
@@ -188,7 +287,7 @@ function CertificationsSection() {
       title="Cloud, lakehouse, and AI credentials"
       className="bg-linen/70"
     >
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {portfolio.certifications.map((certification) => (
           <CertificationCard key={certification.name} certification={certification} />
         ))}
@@ -212,7 +311,7 @@ function ExperienceSection() {
 function ProjectsSection() {
   return (
     <Section id="projects" eyebrow="Projects" title="Selected portfolio work" className="bg-linen/70">
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3">
         {portfolio.projects.map((project) => (
           <ProjectCard key={project.title} project={project} />
         ))}
@@ -295,7 +394,7 @@ function ContactSection() {
     <Section id="contact" eyebrow="Contact" title={portfolio.contact.heading} className="bg-linen/70">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <p className="max-w-2xl text-lg leading-8 text-graphite">{portfolio.contact.body}</p>
-        <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+        <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-1">
           {portfolio.contact.links.map((link) => (
             <ContactCard key={link.label} link={link} />
           ))}
