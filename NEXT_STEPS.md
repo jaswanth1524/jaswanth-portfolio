@@ -2,7 +2,8 @@
 
 ## Immediate
 
-- Review the site visually across mobile and desktop widths.
+- Do a final visual QA pass in the browser across mobile, tablet, and desktop widths.
+- Click through each navigation item once to confirm the active highlight changes immediately.
 
 ## Portfolio Content
 
@@ -13,6 +14,7 @@
 
 - Add optional accessibility and SEO polish such as social preview metadata.
 - Consider adding project detail pages only if each project has enough depth.
+- Add screenshots or visual regression checks if the portfolio begins changing frequently.
 
 ## Deployment
 

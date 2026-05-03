@@ -17,11 +17,10 @@ export default function ContactCard({ link }) {
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-linen text-moss transition group-hover:bg-moss group-hover:text-white">
         <Icon aria-hidden="true" size={21} strokeWidth={2} />
       </span>
-      <span>
+      <span className="min-w-0">
         <span className="block font-semibold text-ink">{link.label}</span>
-        <span className="mt-1 block text-sm text-graphite">{link.value}</span>
+        <span className="mt-1 block break-words text-sm text-graphite">{link.value}</span>
       </span>
     </a>
   );
 }
-

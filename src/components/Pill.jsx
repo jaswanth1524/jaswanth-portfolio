@@ -6,10 +6,9 @@ export default function Pill({ children, variant = "default" }) {
 
   return (
     <span
-      className={`inline-flex min-h-9 items-center rounded-full border px-3 py-1 text-sm font-medium shadow-sm ${styles}`}
+      className={`inline-flex min-h-9 max-w-full items-center rounded-full border px-3 py-1 text-sm font-medium leading-snug shadow-sm ${styles}`}
     >
       {children}
     </span>
   );
 }
-

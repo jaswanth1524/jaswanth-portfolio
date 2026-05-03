@@ -12,21 +12,21 @@ export default function CertificationCard({ certification }) {
       <p className="mt-3 text-sm leading-6 text-graphite">{certification.focus}</p>
       <dl className="mt-4 grid gap-2 text-sm text-graphite">
         {certification.issued ? (
-          <div className="flex justify-between gap-4 border-t border-moss/10 pt-2">
+          <div className="grid gap-1 border-t border-moss/10 pt-2 sm:grid-cols-[auto_1fr] sm:items-start sm:gap-4">
             <dt className="font-semibold text-ink">Issued</dt>
-            <dd>{certification.issued}</dd>
+            <dd className="sm:text-right">{certification.issued}</dd>
           </div>
         ) : null}
         {certification.expires ? (
-          <div className="flex justify-between gap-4 border-t border-moss/10 pt-2">
+          <div className="grid gap-1 border-t border-moss/10 pt-2 sm:grid-cols-[auto_1fr] sm:items-start sm:gap-4">
             <dt className="font-semibold text-ink">Expires</dt>
-            <dd>{certification.expires}</dd>
+            <dd className="sm:text-right">{certification.expires}</dd>
           </div>
         ) : null}
         {certification.credentialId ? (
-          <div className="flex justify-between gap-4 border-t border-moss/10 pt-2">
+          <div className="grid gap-1 border-t border-moss/10 pt-2 sm:grid-cols-[auto_1fr] sm:items-start sm:gap-4">
             <dt className="font-semibold text-ink">Credential ID</dt>
-            <dd>{certification.credentialId}</dd>
+            <dd className="break-all sm:text-right">{certification.credentialId}</dd>
           </div>
         ) : null}
       </dl>
