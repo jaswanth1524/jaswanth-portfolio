@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #17201b;
+  background: #fffdf8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #fffdf8;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-surface {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(rgba(47, 93, 80, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 93, 80, 0.07) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.data-grid {
+  background-image:
+    linear-gradient(rgba(47, 93, 80, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 93, 80, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+::selection {
+  background: #2f5d50;
+  color: #fffdf8;
+}
+

@@ -1,0 +1,356 @@
+export const portfolio = {
+  owner: "Jaswanth Mithireddy",
+  location: "United States",
+  headline: "Data Scientist building production LLM agents, RAG systems, and Databricks analytics.",
+  roles: ["Data Scientist", "Data Engineer", "AI Engineer"],
+  summary:
+    "Data Scientist with 3+ years of experience building and deploying machine learning, analytics, and LLM/RAG systems on Databricks and AWS. I turn messy, multi-source data into production ML and AI solutions that improve decision-making, reduce manual work, and support trusted reporting.",
+  heroHighlights: [
+    "Production LLM agents and RAG systems",
+    "Databricks Genie Text-to-SQL workflows",
+    "AWS, Spark, Python, SQL, and Tableau",
+  ],
+  metrics: [
+    {
+      value: "3+",
+      label: "Years building data, ML, and LLM solutions",
+    },
+    {
+      value: "8+",
+      label: "Data sources unified in a Databricks Customer 360",
+    },
+    {
+      value: "60%",
+      label: "Manual research reduction from a permit-query agent",
+    },
+  ],
+  about: [
+    "Most teams have data, dashboards, and models, but still struggle to get fast, reliable answers they can trust. I help turn complex data environments into production ML, RAG, agentic analytics, and BI systems that teams can actually use.",
+    "My recent work includes a Databricks Customer 360 integrating 8+ data sources, multi-agent workflows with Databricks Genie Text-to-SQL, RAG retrieval and validation pipelines, AWS Spark ETL processing 3M+ rows, Tableau KPI dashboards, predictive modeling, and A/B testing frameworks.",
+  ],
+  skills: [
+    {
+      title: "Machine Learning and AI",
+      items: [
+        "Regression",
+        "Clustering",
+        "Time series forecasting",
+        "Predictive modeling",
+        "A/B testing",
+        "scikit-learn",
+        "XGBoost",
+        "TensorFlow",
+        "PyTorch",
+      ],
+    },
+    {
+      title: "LLM, RAG, and Agents",
+      items: [
+        "Transformer models",
+        "LangChain",
+        "NLP and chatbot development",
+        "Embeddings",
+        "Vector search",
+        "Chunking",
+        "Re-ranking",
+        "LLM evaluation",
+        "AI agents",
+      ],
+    },
+    {
+      title: "Data Engineering",
+      items: [
+        "Python",
+        "SQL",
+        "Spark ETL",
+        "Databricks",
+        "AWS",
+        "Redshift",
+        "Indexing",
+        "Caching",
+        "Pipeline optimization",
+      ],
+    },
+    {
+      title: "Analytics and BI",
+      items: [
+        "Tableau dashboards",
+        "KPI design",
+        "SQL optimization",
+        "Experiment analysis",
+        "Statistical analysis",
+        "Compliance reporting",
+      ],
+    },
+  ],
+  certifications: [
+    {
+      name: "Databricks Certified Machine Learning Professional",
+      issuer: "Databricks",
+      issued: "Jan 2026",
+      expires: "Jan 2028",
+      credentialId: "172457788",
+      credentialUrl:
+        "https://credentials.databricks.com/bc104038-72dd-44d4-b1f2-2249bd68faff#acc.4l6hpxSt",
+      skills: ["Machine Learning"],
+      focus: "Production machine learning workflows on the Databricks Lakehouse.",
+    },
+    {
+      name: "Databricks Certified Data Engineer Professional",
+      issuer: "Databricks",
+      issued: "Jan 2026",
+      expires: "Jan 2028",
+      credentialId: "172457799",
+      credentialUrl:
+        "https://credentials.databricks.com/53529f61-4c38-462c-831e-eacf657353b9#acc.HB70pUIe",
+      skills: ["Data Pipelines", "Extract, Transform, Load (ETL)"],
+      focus: "Professional-level data engineering, ETL, and production pipeline work on Databricks.",
+    },
+    {
+      name: "Databricks Certified Machine Learning Associate",
+      issuer: "Databricks",
+      issued: "Jan 2026",
+      expires: "Jan 2028",
+      credentialId: "172249728",
+      credentialUrl:
+        "https://credentials.databricks.com/696b7951-cb07-4900-96fb-944fc5779a9a#acc.okbqitOK",
+      skills: ["Machine Learning"],
+      focus: "Core machine learning development, experimentation, and model workflows.",
+    },
+    {
+      name: "Databricks Certified Data Engineer Associate",
+      issuer: "Databricks",
+      issued: "Jan 2026",
+      expires: "Jan 2028",
+      credentialId: "172249706",
+      credentialUrl:
+        "https://credentials.databricks.com/40af7843-1af0-41f0-bccf-89cd5453c183#acc.6uOsrpd2",
+      skills: ["Data Pipelines", "Extract, Transform, Load (ETL)"],
+      focus: "Spark, Lakehouse data engineering, and production data pipelines.",
+    },
+    {
+      name: "AWS Certified AI Practitioner",
+      issuer: "Amazon Web Services (AWS)",
+      issued: "Aug 2025",
+      expires: "Aug 2028",
+      credentialUrl:
+        "https://www.credly.com/badges/8ab1e91b-8afe-4f45-a3a1-90af0fbc0217/linked_in_profile",
+      skills: ["Artificial Intelligence (AI)", "Generative AI"],
+      focus: "AI, ML, generative AI fundamentals, and AWS AI services.",
+    },
+    {
+      name: "Machine Learning Specialization",
+      issuer: "Coursera",
+      issued: "Jun 2018",
+      credentialUrl:
+        "https://www.coursera.org/account/accomplishments/specialization/M5ZNV6WBBP39",
+      skills: ["Information Retrieval", "Statistical Data Analysis"],
+      focus: "Machine learning foundations, applied modeling, and statistical data analysis.",
+    },
+    {
+      name: "Google Data Analytics",
+      issuer: "Coursera",
+      issued: "May 2023",
+      credentialUrl:
+        "https://www.coursera.org/account/accomplishments/professional-cert/3398PXWPBYBM",
+      skills: ["Google Sheets", "Tableau Online"],
+      focus: "Analytics foundations, data preparation, analysis, and communication.",
+    },
+  ],
+  experience: [
+    {
+      company: "Palni Inc",
+      role: "Associate Data Scientist",
+      period: "October 2025 - Present",
+      location: "Santa Clara, California, United States",
+      description:
+        "Delivering Databricks and AI-agent analytics for the Marvell Technologies project, unifying multi-source semiconductor business data into governed self-service insights.",
+      bullets: [
+        "Built a Databricks Customer 360 by integrating 8+ data sources, enabling secure self-service insights for 7+ finance, sales, and product stakeholders.",
+        "Shipped a multi-agent supervisor orchestrating Databricks Genie Text-to-SQL and domain tools, routing queries correctly and reducing manual SQL writing by 20%.",
+        "Tuned RAG retrieval and validation with chunking and re-ranking, boosting query and compliance accuracy by 45% while cutting runtime by 30%.",
+      ],
+    },
+    {
+      company: "Palni Inc",
+      role: "Associate Data Scientist",
+      period: "June 2025 - September 2025",
+      location: "McKinney, Texas, United States",
+      description:
+        "Built production LLM/RAG agents and platform integrations for support and customer workflows.",
+      bullets: [
+        "Delivered an embeddings and vector-search RAG chatbot with tool use, LLM evaluation, and observability, reducing response time from about 30 seconds to under 10 seconds.",
+        "Built a session-aware permit-query agent with memory and retrieval that cut manual research by 60% and improved resolution speed.",
+        "Launched a ServiceNow Spokes integration and an ML agent for ICP identification, improving support efficiency by 25% and increasing lead conversion by 20%.",
+      ],
+    },
+    {
+      company: "SmartBots AI",
+      role: "Data Analyst",
+      period: "April 2023 - June 2025",
+      location: "United States",
+      description:
+        "Owned AWS-based data pipelines, experimentation, and executive dashboards for marketing performance.",
+      bullets: [
+        "Built AWS Spark ETL processing 3M+ rows and improved access through SQL tuning and query optimization.",
+        "Implemented an A/B testing framework with rigorous experiment design, improving marketing campaign ROI by 15%.",
+        "Modeled 100k+ transactions with regression and time series methods, then shipped Tableau KPIs on Redshift showing premium users buy 1.75x more often.",
+      ],
+    },
+    {
+      company: "Deloitte",
+      role: "DAS Analyst",
+      period: "January 2023 - March 2023",
+      location: "Hyderabad, Telangana, India",
+      description:
+        "Delivered tax and finance analytics products and automation to improve speed, accuracy, and reporting quality.",
+      bullets: [
+        "Partnered with PMs, analysts, and 5+ engineers to improve pipelines and architecture, reducing app page load time by 2.5 seconds while maintaining data quality.",
+        "Built interactive tax dashboards using statistical analysis under SDLC practices, improving budgeting accuracy by 30%.",
+        "Won a SPOT Award, ranking 1st among 150+ participants, for a predictive pricing model that improved accuracy by 20% and cut manual verification by 40%.",
+      ],
+    },
+    {
+      company: "ADEPT CHIP SERVICES PRIVATE LIMITED",
+      role: "NLP Intern",
+      period: "May 2022 - June 2022",
+      location: "India",
+      description:
+        "Worked on LLM-powered chatbot development, Python optimization, and statistical methods for NLP systems.",
+      bullets: [
+        "Deployed an LLM-powered chatbot using BERT, GPT, and LangChain, reducing response time from 30 seconds to under 10 seconds in production.",
+        "Optimized 15+ Python UDFs, reducing processing latency by 30% and improving real-time model throughput.",
+        "Applied ANOVA, clustering, and regression methods to improve chatbot accuracy and reduce error rates below 5%.",
+      ],
+    },
+    {
+      company: "Coding Ninjas",
+      role: "Ninja Entrepreneur",
+      period: "November 2021 - September 2022",
+      location: "India",
+      description:
+        "Led coding education initiatives and curriculum development to grow enrollment and student engagement.",
+      bullets: [
+        "Attracted 500+ students within the first six months through coding education initiatives.",
+        "Designed curriculum materials that increased student engagement by 40% and improved learning outcomes.",
+      ],
+    },
+  ],
+  projects: [
+    {
+      title: "Databricks Customer 360",
+      category: "Data and AI Platform",
+      description:
+        "Customer 360 solution integrating 8+ sources into governed self-service insights for finance, sales, and product stakeholders.",
+      outcomes: [
+        "Enabled secure self-service access for 7+ business stakeholders.",
+        "Unified semiconductor business data for analytics and AI-agent workflows.",
+      ],
+      stack: ["Databricks", "Spark", "SQL", "Customer 360", "Governance"],
+    },
+    {
+      title: "Databricks Genie Multi-Agent Text-to-SQL",
+      category: "Agentic Analytics",
+      description:
+        "Multi-agent supervisor that routes natural-language analytics questions across Databricks Genie Text-to-SQL and domain tools.",
+      outcomes: [
+        "Reduced manual SQL writing by 20%.",
+        "Improved query routing for governed analytics workflows.",
+      ],
+      stack: ["Databricks Genie", "Text-to-SQL", "AI agents", "SQL"],
+    },
+    {
+      title: "Production RAG Chatbot",
+      category: "LLM Engineering",
+      description:
+        "Embeddings and vector-search RAG chatbot with tool use, LLM evaluation, and observability for faster support workflows.",
+      outcomes: [
+        "Reduced response time from about 30 seconds to under 10 seconds.",
+        "Improved retrieval quality through chunking, re-ranking, validation, and monitoring.",
+      ],
+      stack: ["RAG", "Vector search", "LangChain", "LLM evaluation", "Python"],
+    },
+    {
+      title: "Session-Aware Permit Query Agent",
+      category: "AI Agent",
+      description:
+        "Memory and retrieval-based permit-query agent built to accelerate research and resolution workflows.",
+      outcomes: [
+        "Cut manual research by 60%.",
+        "Improved resolution speed through session-aware retrieval.",
+      ],
+      stack: ["AI agents", "Memory", "Retrieval", "LLMs"],
+    },
+    {
+      title: "AWS Spark Marketing Analytics Pipeline",
+      category: "Data Engineering",
+      description:
+        "AWS Spark ETL and analytics workflow for marketing performance, transaction modeling, and executive Tableau reporting.",
+      outcomes: [
+        "Processed 3M+ rows and modeled 100k+ transactions.",
+        "Improved campaign ROI by 15% through A/B testing and KPI design.",
+      ],
+      stack: ["AWS", "Spark", "Redshift", "Tableau", "A/B testing"],
+    },
+    {
+      title: "Predictive Pricing Model",
+      category: "Data Science",
+      description:
+        "Award-winning predictive pricing model for tax slab assignment and finance workflow automation.",
+      outcomes: [
+        "Won Deloitte SPOT Award, ranking 1st among 150+ participants.",
+        "Improved pricing accuracy by 20% and cut manual verification by 40%.",
+      ],
+      stack: ["Predictive modeling", "Python", "Statistical analysis", "Automation"],
+    },
+  ],
+  education: [
+    {
+      title: "Master of Science, Data Science",
+      institution: "University at Albany, SUNY",
+      details: [
+        "Graduate study in data science, machine learning, analytics, and applied data systems.",
+        "Foundation for production ML, LLM/RAG systems, cloud analytics, and data engineering work.",
+      ],
+    },
+  ],
+  honors: [
+    {
+      title: "SPOT Award",
+      issuer: "Deloitte",
+      detail:
+        "Won for a predictive pricing model that automated tax slab assignment and improved accuracy by 20%.",
+    },
+  ],
+  resume: {
+    fileName: "Jaswanth_Mithireddy.pdf",
+    label: "Download Resume",
+    description:
+      "Download the current resume PDF with experience, skills, certifications, education, and selected quantified project outcomes.",
+  },
+  contact: {
+    heading: "Build useful data and AI systems together.",
+    body:
+      "Open to Data Scientist, Data Engineer, and AI Engineer opportunities focused on production ML, Databricks/AWS delivery, RAG systems, and LLM-powered applications.",
+    links: [
+      {
+        label: "Email",
+        value: "mjaswanth2002@gmail.com",
+        href: "mailto:mjaswanth2002@gmail.com",
+        type: "mail",
+      },
+      {
+        label: "LinkedIn",
+        value: "linkedin.com/in/jaswanth15",
+        href: "https://www.linkedin.com/in/jaswanth15/",
+        type: "linkedin",
+      },
+      {
+        label: "GitHub",
+        value: "github.com/jaswanth1524",
+        href: "https://github.com/jaswanth1524",
+        type: "github",
+      },
+    ],
+  },
+};

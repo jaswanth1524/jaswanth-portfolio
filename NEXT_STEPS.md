@@ -2,32 +2,26 @@
 
 ## Immediate
 
-- Scaffold the React + Vite app when ready.
-- Add Tailwind CSS configuration.
-- Configure Vite with `base: "/jaswanth-portfolio/"`.
-- Create `src/data/portfolio.js` for portfolio content.
+- Review the site visually across mobile and desktop widths.
 
 ## Portfolio Content
 
-- Draft profile summary for Data Scientist, Data Engineer, and AI Engineer roles.
-- Add project entries with titles, descriptions, tech stacks, outcomes, and links.
-- Add education, experience, certifications, and skills.
-- Add contact links such as GitHub, LinkedIn, email, and resume.
+- Add live project links or repository links for each project.
+- Refine project copy with more specific business outcomes.
 
 ## Website Structure
 
-- Build reusable React components for sections, project cards, skill groups, timelines, and navigation.
-- Create a responsive layout that works well on desktop and mobile.
-- Keep content data separate from UI components.
+- Add optional accessibility and SEO polish such as social preview metadata.
+- Consider adding project detail pages only if each project has enough depth.
 
 ## Deployment
 
-- Add GitHub Pages deployment workflow after the app exists.
-- Confirm production build output with:
+- Confirm GitHub Pages is enabled for GitHub Actions in repository settings.
+- Push to `main` or `master` to trigger `.github/workflows/deploy.yml`.
+- Confirm production build output before deployment with:
 
 ```bash
 npm run build
 ```
 
 - Verify deployed routing and assets under `/jaswanth-portfolio/`.
-
