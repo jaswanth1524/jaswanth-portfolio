@@ -6,6 +6,7 @@ import {
   useTransform,
   useSpring,
 } from "framer-motion";
+import AnimatedNumber from "./AnimatedNumber.jsx";
 
 const nodes = [
   {
@@ -301,7 +302,7 @@ export default function DataSystemVisual() {
         <div className="grid grid-cols-3 gap-2">
           {stats.map((stat) => (
             <div key={stat.label} className="text-center">
-              <p className="text-lg font-semibold text-pine">{stat.value}</p>
+              <AnimatedNumber value={stat.value} className="text-lg font-semibold text-pine" />
               <p className="text-[0.68rem] font-semibold uppercase text-graphite">
                 {stat.label}
               </p>

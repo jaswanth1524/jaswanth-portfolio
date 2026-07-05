@@ -28,6 +28,20 @@ export const portfolio = {
     "Most teams have data, dashboards, and models, but still struggle to get fast, reliable answers they can trust. I help turn complex data environments into production ML, RAG, agentic analytics, and BI systems that teams can actually use.",
     "My recent work includes a Databricks Customer 360 integrating 8+ data sources, multi-agent workflows with Databricks Genie Text-to-SQL, RAG retrieval and validation pipelines, AWS Spark ETL processing 3M+ rows, Tableau KPI dashboards, predictive modeling, and A/B testing frameworks.",
   ],
+  techStack: [
+    "Python",
+    "SQL",
+    "Databricks",
+    "AWS",
+    "Spark",
+    "LangChain",
+    "PyTorch",
+    "TensorFlow",
+    "scikit-learn",
+    "XGBoost",
+    "Tableau",
+    "Redshift",
+  ],
   skills: [
     {
       title: "Machine Learning and AI",
@@ -332,6 +346,10 @@ export const portfolio = {
     heading: "Build useful data and AI systems together.",
     body:
       "Open to Data Scientist, Data Engineer, and AI Engineer opportunities focused on production ML, Databricks/AWS delivery, RAG systems, and LLM-powered applications.",
+    availability: {
+      status: "Open to opportunities",
+      available: true,
+    },
     links: [
       {
         label: "Email",

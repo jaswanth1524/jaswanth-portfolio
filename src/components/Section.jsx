@@ -12,11 +12,14 @@ export default function Section({ id, eyebrow, title, children, className = "" }
           transition={{ duration: 0.45, ease: "easeOut" }}
         >
           {eyebrow ? (
-            <p className="mb-3 text-sm font-semibold uppercase text-moss">
+            <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-moss">
+              <span className="h-3 w-1 rounded-full bg-clay" aria-hidden="true" />
               {eyebrow}
             </p>
           ) : null}
-          <h2 className="text-3xl font-semibold text-ink sm:text-4xl">{title}</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            {title}
+          </h2>
         </motion.div>
         {children}
       </div>

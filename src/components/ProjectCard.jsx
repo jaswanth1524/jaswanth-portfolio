@@ -1,9 +1,21 @@
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ExternalLink, Github } from "lucide-react";
 import Pill from "./Pill.jsx";
 
+const categoryAccent = {
+  "Data and AI Platform": "bg-moss",
+  "Agentic Analytics": "bg-clay",
+  "LLM Engineering": "bg-pine",
+  "AI Agent": "bg-clay",
+  "Data Engineering": "bg-moss",
+  "Data Science": "bg-pine",
+};
+
 export default function ProjectCard({ project }) {
+  const accentClass = categoryAccent[project.category] ?? "bg-moss";
+
   return (
-    <article className="group flex h-full flex-col rounded-lg border border-moss/15 bg-surface p-5 shadow-soft transition hover:-translate-y-1 hover:border-moss/35 hover:shadow-lg">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-moss/15 bg-surface p-5 shadow-soft transition hover:-translate-y-1 hover:border-moss/35 hover:shadow-lg">
+      <span className={`absolute inset-x-0 top-0 h-1 ${accentClass}`} aria-hidden="true" />
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
           <p className="inline-flex rounded-full border border-moss/15 bg-linen px-3 py-1 text-xs font-semibold uppercase text-moss">
@@ -34,6 +46,32 @@ export default function ProjectCard({ project }) {
           <Pill key={item}>{item}</Pill>
         ))}
       </div>
+      {project.links?.repo || project.links?.demo ? (
+        <div className="mt-4 flex gap-4 border-t border-moss/10 pt-4">
+          {project.links.repo ? (
+            <a
+              href={project.links.repo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-graphite transition hover:text-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
+            >
+              <Github aria-hidden="true" size={16} />
+              Code
+            </a>
+          ) : null}
+          {project.links.demo ? (
+            <a
+              href={project.links.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-graphite transition hover:text-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
+            >
+              <ExternalLink aria-hidden="true" size={16} />
+              Demo
+            </a>
+          ) : null}
+        </div>
+      ) : null}
     </article>
   );
 }

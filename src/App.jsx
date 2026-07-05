@@ -14,6 +14,9 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import AnimatedNumber from "./components/AnimatedNumber.jsx";
+import AvailabilityBadge from "./components/AvailabilityBadge.jsx";
+import BackToTop from "./components/BackToTop.jsx";
 import CertificationCard from "./components/CertificationCard.jsx";
 import ContactCard from "./components/ContactCard.jsx";
 import DataSystemVisual from "./components/DataSystemVisual.jsx";
@@ -21,8 +24,11 @@ import ExperienceItem from "./components/ExperienceItem.jsx";
 import MetricCard from "./components/MetricCard.jsx";
 import Pill from "./components/Pill.jsx";
 import ProjectCard from "./components/ProjectCard.jsx";
+import RotatingText from "./components/RotatingText.jsx";
+import ScrollProgress from "./components/ScrollProgress.jsx";
 import Section from "./components/Section.jsx";
 import SkillGroup from "./components/SkillGroup.jsx";
+import TechMarquee from "./components/TechMarquee.jsx";
 import TiltCard from "./components/TiltCard.jsx";
 import { portfolio } from "./data/portfolio.js";
 
@@ -227,21 +233,22 @@ function Hero() {
           initial="hidden"
           animate="show"
         >
-          <motion.div variants={fadeUp} className="mb-5 flex flex-wrap gap-2">
+          <motion.div variants={fadeUp} className="mb-5 flex flex-wrap items-center gap-2">
             {portfolio.roles.map((role) => (
               <Pill key={role} variant={role === "AI Engineer" ? "dark" : "default"}>
                 {role}
               </Pill>
             ))}
+            <AvailabilityBadge availability={portfolio.contact.availability} />
           </motion.div>
           <motion.h1
             variants={fadeUp}
-            className="max-w-2xl text-4xl font-semibold leading-[1.02] text-ink sm:text-6xl lg:text-7xl"
+            className="max-w-2xl font-display text-4xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-7xl"
           >
             {portfolio.owner}
           </motion.h1>
           <motion.p variants={fadeUp} className="mt-3 text-sm font-semibold uppercase text-moss">
-            {portfolio.location}
+            {portfolio.location} · <RotatingText items={portfolio.roles} />
           </motion.p>
           <motion.p
             variants={fadeUp}
@@ -293,7 +300,7 @@ function Hero() {
                 key={metric.label}
                 className="border-b border-moss/10 p-4 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
               >
-                <p className="text-2xl font-semibold text-pine">{metric.value}</p>
+                <AnimatedNumber value={metric.value} className="text-2xl font-semibold text-pine" />
                 <p className="mt-1 text-xs font-semibold uppercase leading-5 text-graphite">
                   {metric.label}
                 </p>
@@ -318,7 +325,7 @@ function AboutSection() {
   return (
     <Section id="about" eyebrow="About" title="Production-minded data and AI work">
       <div className="grid gap-8 xl:grid-cols-[1.15fr_0.85fr]">
-        <div className="grid gap-5 text-lg leading-8 text-graphite">
+        <div className="grid max-w-[65ch] gap-5 text-lg leading-8 text-graphite">
           {portfolio.about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -395,11 +402,33 @@ function CertificationsSection() {
 function ExperienceSection() {
   return (
     <Section id="experience" eyebrow="Work Experience" title="Experience across the data stack">
-      <div className="grid gap-5">
-        {portfolio.experience.map((item) => (
-          <ExperienceItem key={item.role} item={item} />
+      <motion.div
+        className="grid gap-10"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.1 }}
+      >
+        {portfolio.experience.map((item, index) => (
+          <motion.div
+            key={item.role}
+            variants={fadeUp}
+            className="relative grid grid-cols-[1.5rem_1fr] gap-4 sm:grid-cols-[2rem_1fr] sm:gap-6"
+          >
+            <div className="relative flex justify-center">
+              <span className="absolute top-1.5 h-3 w-3 rounded-full border-2 border-clay bg-surface" />
+              {index < portfolio.experience.length - 1 ? (
+                <span
+                  className="absolute left-1/2 top-5 w-px -translate-x-1/2 bg-moss/20"
+                  style={{ height: "calc(100% + 2.5rem)" }}
+                  aria-hidden="true"
+                />
+              ) : null}
+            </div>
+            <ExperienceItem item={item} />
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </Section>
   );
 }
@@ -530,7 +559,10 @@ function ContactSection() {
   return (
     <Section id="contact" eyebrow="Contact" title={portfolio.contact.heading} className="bg-linen/70">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-        <p className="max-w-2xl text-lg leading-8 text-graphite">{portfolio.contact.body}</p>
+        <div className="max-w-2xl">
+          <AvailabilityBadge availability={portfolio.contact.availability} className="mb-4" />
+          <p className="text-lg leading-8 text-graphite">{portfolio.contact.body}</p>
+        </div>
         <motion.div
           className="grid gap-4 md:grid-cols-3 lg:grid-cols-1"
           variants={staggerContainer}
@@ -552,11 +584,13 @@ function ContactSection() {
 export default function App() {
   return (
     <div className="min-h-screen bg-pearl text-ink">
+      <ScrollProgress />
       <Header />
       <main>
         <Hero />
         <AboutSection />
         <SkillsSection />
+        <TechMarquee />
         <CertificationsSection />
         <ExperienceSection />
         <ProjectsSection />
@@ -570,6 +604,7 @@ export default function App() {
           <p>Data Science | Data Engineering | AI Engineering</p>
         </div>
       </footer>
+      <BackToTop />
     </div>
   );
 }
