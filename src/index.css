@@ -3,12 +3,32 @@
 @tailwind utilities;
 
 :root {
-  color: #17201b;
-  background: #fffdf8;
+  --color-ink: 23 32 27;
+  --color-moss: 47 93 80;
+  --color-pine: 18 54 47;
+  --color-clay: 182 106 60;
+  --color-linen: 247 243 236;
+  --color-pearl: 255 253 248;
+  --color-graphite: 38 49 44;
+  --color-surface: 255 255 255;
+
+  color: rgb(var(--color-ink));
+  background: rgb(var(--color-pearl));
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.dark {
+  --color-ink: 226 232 227;
+  --color-moss: 96 168 148;
+  --color-pine: 24 74 64;
+  --color-clay: 214 138 92;
+  --color-linen: 22 28 25;
+  --color-pearl: 16 20 18;
+  --color-graphite: 199 207 200;
+  --color-surface: 32 40 36;
 }
 
 html {
@@ -18,7 +38,8 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background: #fffdf8;
+  background: rgb(var(--color-pearl));
+  transition: background-color 0.2s ease;
 }
 
 button,
@@ -27,22 +48,22 @@ a {
 }
 
 .hero-surface {
-  background-color: #fffdf8;
+  background-color: rgb(var(--color-pearl));
   background-image:
-    linear-gradient(rgba(47, 93, 80, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(47, 93, 80, 0.07) 1px, transparent 1px);
+    linear-gradient(rgb(var(--color-moss) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-moss) / 0.07) 1px, transparent 1px);
   background-size: 42px 42px;
 }
 
 .data-grid {
   background-image:
-    linear-gradient(rgba(47, 93, 80, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(47, 93, 80, 0.08) 1px, transparent 1px);
+    linear-gradient(rgb(var(--color-moss) / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-moss) / 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 ::selection {
-  background: #2f5d50;
-  color: #fffdf8;
+  background: rgb(var(--color-moss));
+  color: rgb(var(--color-pearl));
 }
 

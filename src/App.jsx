@@ -8,9 +8,11 @@ import {
   FileText,
   GraduationCap,
   Menu,
+  Moon,
+  Sun,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import CertificationCard from "./components/CertificationCard.jsx";
 import ContactCard from "./components/ContactCard.jsx";
@@ -21,6 +23,7 @@ import Pill from "./components/Pill.jsx";
 import ProjectCard from "./components/ProjectCard.jsx";
 import Section from "./components/Section.jsx";
 import SkillGroup from "./components/SkillGroup.jsx";
+import TiltCard from "./components/TiltCard.jsx";
 import { portfolio } from "./data/portfolio.js";
 
 const navItems = [
@@ -55,7 +58,23 @@ const fadeUp = {
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [isDark, setIsDark] = useState(false);
   const manualActiveUntil = useRef(0);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = stored ? stored === "dark" : prefersDark;
+    document.documentElement.classList.toggle("dark", dark);
+    setIsDark(dark);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+    setIsDark(next);
+  };
 
   useEffect(() => {
     const sectionIds = navItems.map(([, id]) => id);
@@ -144,7 +163,7 @@ function Header() {
         <a href="#home" className="text-base font-semibold text-ink">
           Jaswanth Mithireddy
         </a>
-        <div className="hidden max-w-[calc(100%-16rem)] items-center gap-1 overflow-x-auto rounded-full border border-moss/10 bg-white/70 p-1 shadow-sm xl:flex">
+        <div className="hidden max-w-[calc(100%-16rem)] items-center gap-1 overflow-x-auto rounded-full border border-moss/10 bg-surface/70 p-1 shadow-sm xl:flex">
           {navItems.map(([label, id]) => (
             <a
               key={id}
@@ -157,15 +176,25 @@ function Header() {
             </a>
           ))}
         </div>
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-md border border-moss/15 text-ink xl:hidden"
-          onClick={() => setIsOpen((current) => !current)}
-          aria-label="Toggle navigation"
-          aria-expanded={isOpen}
-        >
-          {isOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-moss/15 text-ink transition hover:border-moss/35 hover:text-moss"
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+          >
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-moss/15 text-ink xl:hidden"
+            onClick={() => setIsOpen((current) => !current)}
+            aria-label="Toggle navigation"
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </nav>
       {isOpen ? (
         <div className="border-t border-moss/10 bg-pearl px-5 py-4 shadow-soft xl:hidden">
@@ -233,7 +262,7 @@ function Hero() {
             {portfolio.heroHighlights.map((highlight) => (
               <li
                 key={highlight}
-                className="flex min-h-16 items-start gap-3 rounded-lg border border-moss/10 bg-white/75 p-3 shadow-sm backdrop-blur"
+                className="flex min-h-16 items-start gap-3 rounded-lg border border-moss/10 bg-surface/75 p-3 shadow-sm backdrop-blur"
               >
                 <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-clay" />
                 <span>{highlight}</span>
@@ -249,7 +278,7 @@ function Hero() {
             </a>
             <a
               href="#resume"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-moss/20 bg-white px-6 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-moss/50 hover:text-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-moss/20 bg-surface px-6 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-moss/50 hover:text-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
             >
               <Download aria-hidden="true" size={18} />
               Resume Download
@@ -257,7 +286,7 @@ function Hero() {
           </motion.div>
           <motion.div
             variants={fadeUp}
-            className="mt-8 grid max-w-2xl overflow-hidden rounded-lg border border-moss/15 bg-white/80 shadow-sm backdrop-blur md:grid-cols-3"
+            className="mt-8 grid max-w-2xl overflow-hidden rounded-lg border border-moss/15 bg-surface/80 shadow-sm backdrop-blur md:grid-cols-3"
           >
             {portfolio.metrics.map((metric) => (
               <div
@@ -353,7 +382,9 @@ function CertificationsSection() {
       >
         {portfolio.certifications.map((certification) => (
           <motion.div key={certification.name} variants={fadeUp}>
-            <CertificationCard certification={certification} />
+            <TiltCard className="h-full">
+              <CertificationCard certification={certification} />
+            </TiltCard>
           </motion.div>
         ))}
       </motion.div>
@@ -374,18 +405,43 @@ function ExperienceSection() {
 }
 
 function ProjectsSection() {
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  const stackTags = useMemo(
+    () => [...new Set(portfolio.projects.flatMap((project) => project.stack))].sort(),
+    [],
+  );
+
+  const filteredProjects =
+    activeFilter === "All"
+      ? portfolio.projects
+      : portfolio.projects.filter((project) => project.stack.includes(activeFilter));
+
   return (
     <Section id="projects" eyebrow="Projects" title="Selected portfolio work" className="bg-linen/70">
+      <div className="mb-6 flex flex-wrap gap-2">
+        <Pill onClick={() => setActiveFilter("All")} isActive={activeFilter === "All"}>
+          All
+        </Pill>
+        {stackTags.map((tag) => (
+          <Pill key={tag} onClick={() => setActiveFilter(tag)} isActive={activeFilter === tag}>
+            {tag}
+          </Pill>
+        ))}
+      </div>
       <motion.div
+        key={activeFilter}
         className="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3"
         variants={staggerContainer}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
       >
-        {portfolio.projects.map((project) => (
+        {filteredProjects.map((project) => (
           <motion.div key={project.title} variants={fadeUp}>
-            <ProjectCard project={project} />
+            <TiltCard className="h-full">
+              <ProjectCard project={project} />
+            </TiltCard>
           </motion.div>
         ))}
       </motion.div>
@@ -407,7 +463,7 @@ function EducationSection() {
           <motion.article
             key={item.title}
             variants={fadeUp}
-            className="rounded-lg border border-moss/15 bg-white p-6 shadow-soft"
+            className="rounded-lg border border-moss/15 bg-surface p-6 shadow-soft"
           >
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-md bg-linen text-moss">
               <GraduationCap aria-hidden="true" size={22} strokeWidth={2} />
@@ -425,7 +481,7 @@ function EducationSection() {
           <motion.article
             key={honor.title}
             variants={fadeUp}
-            className="rounded-lg border border-moss/15 bg-white p-6 shadow-soft"
+            className="rounded-lg border border-moss/15 bg-surface p-6 shadow-soft"
           >
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-md bg-linen text-clay">
               <Award aria-hidden="true" size={22} strokeWidth={2} />
@@ -445,14 +501,14 @@ function ResumeSection() {
 
   return (
     <Section id="resume" eyebrow="Resume Download" title="Resume summary">
-      <div className="rounded-lg border border-moss/15 bg-pine p-6 text-pearl shadow-soft sm:p-8">
+      <div className="rounded-lg border border-moss/15 bg-pine p-6 text-white shadow-soft sm:p-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-white/10 text-white">
               <FileText aria-hidden="true" size={24} strokeWidth={2} />
             </div>
             <h3 className="text-2xl font-semibold">{portfolio.resume.label}</h3>
-            <p className="mt-3 max-w-2xl leading-7 text-pearl/85">
+            <p className="mt-3 max-w-2xl leading-7 text-white/85">
               {portfolio.resume.description}
             </p>
           </div>

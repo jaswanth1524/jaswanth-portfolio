@@ -3,7 +3,7 @@ import Pill from "./Pill.jsx";
 
 export default function ProjectCard({ project }) {
   return (
-    <article className="group flex h-full flex-col rounded-lg border border-moss/15 bg-white p-5 shadow-soft transition hover:-translate-y-1 hover:border-moss/35 hover:shadow-lg">
+    <article className="group flex h-full flex-col rounded-lg border border-moss/15 bg-surface p-5 shadow-soft transition hover:-translate-y-1 hover:border-moss/35 hover:shadow-lg">
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
           <p className="inline-flex rounded-full border border-moss/15 bg-linen px-3 py-1 text-xs font-semibold uppercase text-moss">

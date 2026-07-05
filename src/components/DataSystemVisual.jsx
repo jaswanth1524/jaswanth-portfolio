@@ -1,4 +1,11 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { Database, Cloud, Boxes, Brain, BarChart3 } from "lucide-react";
+import {
+  motion,
+  useReducedMotion,
+  useMotionValue,
+  useTransform,
+  useSpring,
+} from "framer-motion";
 
 const nodes = [
   {
@@ -8,7 +15,9 @@ const nodes = [
     x: 18,
     y: 28,
     fillClass: "fill-pine",
-    textClass: "fill-pearl",
+    labelClass: "fill-white",
+    iconClass: "text-white",
+    icon: Database,
   },
   {
     id: "dbx",
@@ -17,7 +26,9 @@ const nodes = [
     x: 50,
     y: 18,
     fillClass: "fill-[url(#gradient-moss)]",
-    textClass: "fill-pearl",
+    labelClass: "fill-white",
+    iconClass: "text-white",
+    icon: Cloud,
   },
   {
     id: "rag",
@@ -26,7 +37,9 @@ const nodes = [
     x: 78,
     y: 48,
     fillClass: "fill-[url(#gradient-clay)]",
-    textClass: "fill-pearl",
+    labelClass: "fill-white",
+    iconClass: "text-white",
+    icon: Boxes,
   },
   {
     id: "ml",
@@ -34,8 +47,10 @@ const nodes = [
     detail: "+45% accuracy",
     x: 30,
     y: 66,
-    fillClass: "fill-ink",
-    textClass: "fill-pearl",
+    fillClass: "fill-[#17201b]",
+    labelClass: "fill-white",
+    iconClass: "text-white",
+    icon: Brain,
   },
   {
     id: "bi",
@@ -44,7 +59,9 @@ const nodes = [
     x: 62,
     y: 74,
     fillClass: "fill-pearl",
-    textClass: "fill-ink",
+    labelClass: "fill-ink",
+    iconClass: "text-ink",
+    icon: BarChart3,
     detailPlacement: "below",
   },
 ];
@@ -81,25 +98,47 @@ const nodePop = {
   },
 };
 
+const springConfig = { stiffness: 150, damping: 15 };
+
 export default function DataSystemVisual() {
   const prefersReducedMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [6, -6]), springConfig);
+  const rotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-6, 6]), springConfig);
+
+  const handlePointerMove = (event) => {
+    if (prefersReducedMotion) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
+    pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
+  };
+
+  const handlePointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   return (
-    <div
+    <div style={{ perspective: 900 }}>
+    <motion.div
       aria-hidden="true"
       className="relative overflow-hidden rounded-lg border border-moss/15 bg-pearl p-5 shadow-soft sm:p-6"
+      onMouseMove={handlePointerMove}
+      onMouseLeave={handlePointerLeave}
+      style={prefersReducedMotion ? undefined : { rotateX, rotateY }}
     >
       <div className="data-grid absolute inset-0" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_54%_18%,rgba(47,93,80,0.13),transparent_25%),radial-gradient(circle_at_22%_72%,rgba(182,106,60,0.12),transparent_24%)]" />
 
-      <div className="relative rounded-md border border-moss/15 bg-white/90 px-4 py-3 shadow-sm backdrop-blur">
+      <div className="relative rounded-md border border-moss/15 bg-surface/90 px-4 py-3 shadow-sm backdrop-blur">
         <p className="text-xs font-semibold uppercase text-moss">Data + AI System</p>
         <p className="mt-1 text-sm font-semibold text-ink">
           From pipelines to governed answers
         </p>
       </div>
 
-      <div className="relative mt-5 h-[21rem] overflow-hidden rounded-lg border border-moss/10 bg-white/35 sm:h-[22rem]">
+      <div className="relative mt-5 h-[21rem] overflow-hidden rounded-lg border border-moss/10 bg-surface/35 sm:h-[22rem]">
         <svg className="h-full w-full" viewBox="0 0 100 100" role="img">
           <defs>
             <filter id="node-shadow" x="-60%" y="-60%" width="220%" height="220%">
@@ -118,24 +157,43 @@ export default function DataSystemVisual() {
             </linearGradient>
           </defs>
 
-          {links.map(([from, to]) => {
+          {links.map(([from, to], index) => {
             const start = nodeById[from];
             const end = nodeById[to];
 
             return (
-              <motion.line
-                key={`${from}-${to}`}
-                x1={start.x}
-                y1={start.y}
-                x2={end.x}
-                y2={end.y}
-                className="stroke-moss/35"
-                strokeWidth="0.8"
-                strokeLinecap="round"
-                initial={prefersReducedMotion ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
-              />
+              <g key={`${from}-${to}`}>
+                <motion.line
+                  x1={start.x}
+                  y1={start.y}
+                  x2={end.x}
+                  y2={end.y}
+                  className="stroke-moss/35"
+                  strokeWidth="0.8"
+                  strokeLinecap="round"
+                  initial={prefersReducedMotion ? false : { pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
+                />
+                {!prefersReducedMotion ? (
+                  <motion.circle
+                    r="0.9"
+                    className="fill-clay"
+                    initial={{ cx: start.x, cy: start.y, opacity: 0 }}
+                    animate={{
+                      cx: [start.x, end.x, start.x],
+                      cy: [start.y, end.y, start.y],
+                      opacity: [0, 1, 1, 0],
+                    }}
+                    transition={{
+                      duration: 2.4,
+                      repeat: Infinity,
+                      ease: "linear",
+                      delay: 1.2 + index * 0.15,
+                    }}
+                  />
+                ) : null}
+              </g>
             );
           })}
 
@@ -151,6 +209,17 @@ export default function DataSystemVisual() {
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.6 }}
           />
 
+          {!prefersReducedMotion ? (
+            <circle r="0.9" className="fill-moss">
+              <animateMotion
+                dur="2.8s"
+                begin="1.3s"
+                repeatCount="indefinite"
+                path="M18 28 C28 12 42 8 50 18 C59 28 69 36 78 48"
+              />
+            </circle>
+          ) : null}
+
           <motion.g
             variants={prefersReducedMotion ? undefined : nodeStagger}
             initial={prefersReducedMotion ? false : "hidden"}
@@ -160,6 +229,8 @@ export default function DataSystemVisual() {
               const detailY = node.detailPlacement === "above" ? node.y - 18 : node.y + 12;
               const detailTextY =
                 node.detailPlacement === "above" ? node.y - 13.75 : node.y + 16.25;
+
+              const Icon = node.icon;
 
               return (
                 <motion.g key={node.id} variants={prefersReducedMotion ? undefined : nodePop}>
@@ -180,13 +251,21 @@ export default function DataSystemVisual() {
                       stroke="rgba(255, 255, 255, 0.9)"
                       strokeWidth="0.6"
                     />
+                    <Icon
+                      x={node.x - 3.2}
+                      y={node.y - 5.2}
+                      width={6.4}
+                      height={6.4}
+                      strokeWidth={2}
+                      className={node.iconClass}
+                    />
                     <text
                       x={node.x}
-                      y={node.y + 1}
-                      className={node.textClass}
+                      y={node.y + 6.3}
+                      className={node.labelClass}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fontSize="3.3"
+                      fontSize="2.3"
                       fontWeight="700"
                     >
                       {node.label}
@@ -197,8 +276,7 @@ export default function DataSystemVisual() {
                       width="22"
                       height="6.4"
                       rx="1.6"
-                      fill="rgba(255, 255, 255, 0.96)"
-                      stroke="rgba(47, 93, 80, 0.14)"
+                      className="fill-surface stroke-moss/15"
                     />
                     <text
                       x={node.x}
@@ -219,7 +297,7 @@ export default function DataSystemVisual() {
         </svg>
       </div>
 
-      <div className="relative mt-4 rounded-lg border border-moss/15 bg-white/90 p-4 shadow-sm backdrop-blur">
+      <div className="relative mt-4 rounded-lg border border-moss/15 bg-surface/90 p-4 shadow-sm backdrop-blur">
         <div className="grid grid-cols-3 gap-2">
           {stats.map((stat) => (
             <div key={stat.label} className="text-center">
@@ -231,6 +309,7 @@ export default function DataSystemVisual() {
           ))}
         </div>
       </div>
+    </motion.div>
     </div>
   );
 }
