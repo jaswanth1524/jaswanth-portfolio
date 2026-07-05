@@ -2,7 +2,7 @@ import { CheckCircle2 } from "lucide-react";
 
 export default function ExperienceItem({ item }) {
   return (
-    <article className="rounded-lg border border-moss/15 bg-white p-6 shadow-soft">
+    <article className="rounded-lg border border-moss/15 bg-surface p-6 shadow-soft">
       <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-start">
         <div className="min-w-0">
           <h3 className="text-xl font-semibold text-ink">{item.role}</h3>

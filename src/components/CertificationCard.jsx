@@ -3,8 +3,8 @@ import Pill from "./Pill.jsx";
 
 export default function CertificationCard({ certification }) {
   return (
-    <article className="flex h-full flex-col rounded-lg border border-moss/15 bg-white p-5 shadow-soft">
-      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-md bg-pine text-pearl">
+    <article className="flex h-full flex-col rounded-lg border border-moss/15 bg-surface p-5 shadow-soft">
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-md bg-pine text-white">
         <Award aria-hidden="true" size={22} strokeWidth={2} />
       </div>
       <p className="text-sm font-semibold text-moss">{certification.issuer}</p>

@@ -5,7 +5,7 @@ export default function SkillGroup({ title, items, icon: Icon }) {
   const remainingItems = items.slice(3);
 
   return (
-    <article className="group rounded-lg border border-moss/15 bg-white p-5 shadow-soft transition hover:-translate-y-1 hover:border-moss/35 hover:shadow-lg">
+    <article className="group rounded-lg border border-moss/15 bg-surface p-5 shadow-soft transition hover:-translate-y-1 hover:border-moss/35 hover:shadow-lg">
       <div className="mb-5 flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-md bg-linen text-moss transition group-hover:bg-moss group-hover:text-white">
