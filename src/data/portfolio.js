@@ -252,6 +252,30 @@ export const portfolio = {
   ],
   projects: [
     {
+      title: "Vox Terminal",
+      category: "On-Device AI",
+      description:
+        "Local, offline speech-to-text dictation as a macOS menu-bar app for Apple Silicon — hold a hotkey, speak, and release to paste the transcript into any field, with no cloud transcription API.",
+      outcomes: [
+        "Runs fully on-device with MLX inference at ~400ms warm latency (500ms p50 target).",
+        "Dual engines: fast English-first Parakeet or multilingual Whisper, with zero telemetry.",
+      ],
+      stack: ["Python", "MLX", "Whisper", "Speech-to-Text", "macOS"],
+      links: { repo: "https://github.com/jaswanth1524/vox-terminal" },
+    },
+    {
+      title: "DocRAG Retrieval Platform",
+      category: "LLM Engineering",
+      description:
+        "Self-hostable document Q&A system: upload documents in the browser and get answers grounded strictly in that content with source citations, built on a hybrid dense/sparse retrieval pipeline.",
+      outcomes: [
+        "Hybrid retrieval (BGE embeddings + BM25 via Reciprocal Rank Fusion) with Jina reranking and RAGAS evaluation.",
+        "Citation metadata preserved to filename, page, and chunk; single-command Docker Compose deploy.",
+      ],
+      stack: ["RAG", "FastAPI", "React", "Qdrant", "Vector search", "Reranking"],
+      links: { repo: "https://github.com/jaswanth1524/retrieval-ai-platform" },
+    },
+    {
       title: "Databricks Customer 360",
       category: "Data and AI Platform",
       description:
