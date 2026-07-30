@@ -1,14 +1,27 @@
 export const portfolio = {
   owner: "Jaswanth Mithireddy",
   location: "United States",
-  headline: "Data Scientist building production LLM agents, RAG systems, and Databricks analytics.",
+  headline: "I ship data systems that answer back.",
+  // Rendered in the accent colour at the end of the headline.
+  headlineAccent: "answer back.",
+  heroEyebrow: "Data Scientist · 3+ yrs · Databricks & AWS",
   roles: ["Data Scientist", "Data Engineer", "AI Engineer"],
+  // Résumé summary — rendered as the About lead.
   summary:
     "Data Scientist with 3+ years of experience building and deploying machine learning, analytics, and LLM/RAG systems on Databricks and AWS. I turn messy, multi-source data into production ML and AI solutions that improve decision-making, reduce manual work, and support trusted reporting.",
+  // Shorter hero-only line specified by the design.
+  heroSub:
+    "Production LLM agents, RAG retrieval, and Databricks analytics — built so a business question gets a governed, cited answer in under ten seconds.",
   heroHighlights: [
     "Production LLM agents and RAG systems",
     "Databricks Genie Text-to-SQL workflows",
     "AWS, Spark, Python, SQL, and Tableau",
+  ],
+  // Hero tiles are a tighter, punchier set than the About rail's `metrics`.
+  heroMetrics: [
+    { value: "8+", label: "Sources unified" },
+    { value: "<10s", label: "RAG latency" },
+    { value: "60%", label: "Research cut" },
   ],
   metrics: [
     {
@@ -22,6 +35,88 @@ export const portfolio = {
     {
       value: "60%",
       label: "Manual research reduction from a permit-query agent",
+    },
+  ],
+  /*
+   * Scripted console. Answers are hand-written but every number in them is
+   * checked against the data below; `ref` on each citation must match a real
+   * project title, employer, or certification name (see assertConsoleCitations
+   * in lib/consoleIndex.js, which warns in dev when one stops resolving).
+   */
+  consoleMeta: {
+    title: "genie-supervisor · portfolio.warehouse",
+    stages: [
+      { label: "plan → route", tone: "moss" },
+      { label: "genie.text_to_sql", tone: "moss" },
+      { label: "rag.retrieve · k=8", tone: "moss" },
+      { label: "rerank", tone: "clay" },
+    ],
+    suggestionsLabel: "Try one",
+  },
+  console: [
+    {
+      q: "which projects cut latency, and by how much?",
+      a: "Three, across projects and engagements. The production RAG chatbot went from about 30s to under 10s end-to-end. Retrieval tuning with chunking and re-ranking cut runtime 30% while lifting query and compliance accuracy 45%. Vox Terminal runs fully on-device at about 400ms warm.",
+      ms: 412,
+      cites: [
+        { label: "Production RAG Chatbot", ref: "Production RAG Chatbot", href: "#projects" },
+        { label: "Palni Inc · 2025–now", ref: "Palni Inc", href: "#experience" },
+        { label: "Vox Terminal", ref: "Vox Terminal", href: "#projects" },
+      ],
+    },
+    {
+      q: "show only the agentic / llm work.",
+      a: "Four systems: a Databricks Genie multi-agent Text-to-SQL supervisor, a session-aware permit-query agent that cut manual research 60%, a production RAG chatbot with LLM evaluation and observability, and DocRAG — hybrid BGE + BM25 retrieval with reranking and RAGAS.",
+      ms: 288,
+      cites: [
+        {
+          label: "Genie multi-agent router",
+          ref: "Databricks Genie Multi-Agent Text-to-SQL",
+          href: "#projects",
+        },
+        { label: "DocRAG Platform", ref: "DocRAG Retrieval Platform", href: "#projects" },
+        {
+          label: "Permit Query Agent",
+          ref: "Session-Aware Permit Query Agent",
+          href: "#projects",
+        },
+      ],
+    },
+    {
+      q: "is he certified on databricks? at what level?",
+      a: "Yes — four Databricks certifications: Machine Learning Professional and Data Engineer Professional, plus both Associate tiers, all issued Jan 2026 and valid through Jan 2028. Also AWS Certified AI Practitioner.",
+      ms: 196,
+      cites: [
+        {
+          label: "DBX ML Professional",
+          ref: "Databricks Certified Machine Learning Professional",
+          href: "#certifications",
+        },
+        {
+          label: "DBX DE Professional",
+          ref: "Databricks Certified Data Engineer Professional",
+          href: "#certifications",
+        },
+        {
+          label: "AWS AI Practitioner",
+          ref: "AWS Certified AI Practitioner",
+          href: "#certifications",
+        },
+      ],
+    },
+    {
+      q: "what has he built on databricks specifically?",
+      a: "A Customer 360 unifying 8+ sources into governed self-service for 7+ finance, sales, and product stakeholders, and a multi-agent supervisor over Genie Text-to-SQL that cut manual SQL writing 20% — both on the Marvell Technologies engagement.",
+      ms: 341,
+      cites: [
+        { label: "Databricks Customer 360", ref: "Databricks Customer 360", href: "#projects" },
+        { label: "Palni Inc · Santa Clara", ref: "Palni Inc", href: "#experience" },
+        {
+          label: "Genie Multi-Agent",
+          ref: "Databricks Genie Multi-Agent Text-to-SQL",
+          href: "#projects",
+        },
+      ],
     },
   ],
   about: [
@@ -100,6 +195,7 @@ export const portfolio = {
   certifications: [
     {
       name: "Databricks Certified Machine Learning Professional",
+      tier: "Professional",
       issuer: "Databricks",
       issued: "Jan 2026",
       expires: "Jan 2028",
@@ -111,6 +207,7 @@ export const portfolio = {
     },
     {
       name: "Databricks Certified Data Engineer Professional",
+      tier: "Professional",
       issuer: "Databricks",
       issued: "Jan 2026",
       expires: "Jan 2028",
@@ -122,6 +219,7 @@ export const portfolio = {
     },
     {
       name: "Databricks Certified Machine Learning Associate",
+      tier: "Associate",
       issuer: "Databricks",
       issued: "Jan 2026",
       expires: "Jan 2028",
@@ -133,6 +231,7 @@ export const portfolio = {
     },
     {
       name: "Databricks Certified Data Engineer Associate",
+      tier: "Associate",
       issuer: "Databricks",
       issued: "Jan 2026",
       expires: "Jan 2028",
@@ -144,6 +243,7 @@ export const portfolio = {
     },
     {
       name: "AWS Certified AI Practitioner",
+      tier: "Foundational",
       issuer: "Amazon Web Services (AWS)",
       issued: "Aug 2025",
       expires: "Aug 2028",
@@ -154,6 +254,7 @@ export const portfolio = {
     },
     {
       name: "Machine Learning Specialization",
+      tier: "Specialization",
       issuer: "Coursera",
       issued: "Jun 2018",
       credentialUrl:
@@ -163,6 +264,7 @@ export const portfolio = {
     },
     {
       name: "Google Data Analytics",
+      tier: "Professional Cert",
       issuer: "Coursera",
       issued: "May 2023",
       credentialUrl:

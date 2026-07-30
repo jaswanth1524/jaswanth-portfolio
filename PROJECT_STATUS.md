@@ -11,6 +11,18 @@
 
 ## Current State
 
+### Lakehouse Console redesign — branch `feat/lakehouse-console` (2026-07-28)
+
+- The approved design handoff in `~/Downloads/Advanced_Portfolio_UI_Concepts/` has been ported in full. The site now opens on a scripted analytics console instead of a static hero; skills read as a capability schema, experience as a run log, projects as a result set with a `WHERE stack ⊇` filter.
+- All copy still lives in `src/data/portfolio.js`, which gained `console`, `consoleMeta`, `heroMetrics`, `heroEyebrow`, `headlineAccent`, `heroSub`, and a `tier` field on each certification.
+- Two content changes beyond those additions: `headline` now reads "I ship data systems that answer back." (was a descriptive sentence), and the résumé summary moved out of the hero — the hero shows the design's shorter `heroSub` line, while `summary` keeps its original wording and now leads the About section. No copy was deleted.
+- Section order changed to match the design: hero, marquee, about, skills, experience, projects, certifications, education, résumé, contact.
+- Theme defaults to light and persists the visitor's choice under the existing `theme` localStorage key; dark is a fully tokenized override.
+- Verified with an ephemeral Playwright probe: 37/37 behavioural checks and a 18-sample WCAG contrast sweep, all green. See "Verification" below.
+- Not yet merged to `main`; no commits made on the branch.
+
+### Baseline
+
 - Repository has been initialized.
 - Initial setup documentation has been created.
 - The initial personal portfolio website has been built.

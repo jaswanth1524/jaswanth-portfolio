@@ -1,49 +1,44 @@
-import {
-  Award,
-  BarChart3,
-  Brain,
-  Cloud,
-  Database,
-  Download,
-  FileText,
-  GraduationCap,
-  Menu,
-  Moon,
-  Sun,
-  X,
-} from "lucide-react";
+import { Award, Download, GraduationCap, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import AnimatedNumber from "./components/AnimatedNumber.jsx";
 import AvailabilityBadge from "./components/AvailabilityBadge.jsx";
 import BackToTop from "./components/BackToTop.jsx";
 import CertificationCard from "./components/CertificationCard.jsx";
+import CommandPalette from "./components/CommandPalette.jsx";
+import ConsoleHero from "./components/ConsoleHero.jsx";
 import ContactCard from "./components/ContactCard.jsx";
-import DataSystemVisual from "./components/DataSystemVisual.jsx";
 import ExperienceItem from "./components/ExperienceItem.jsx";
+import FilterChip from "./components/FilterChip.jsx";
 import MetricCard from "./components/MetricCard.jsx";
-import Pill from "./components/Pill.jsx";
+import MonoChip from "./components/MonoChip.jsx";
 import ProjectCard from "./components/ProjectCard.jsx";
-import RotatingText from "./components/RotatingText.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import Section from "./components/Section.jsx";
 import SkillGroup from "./components/SkillGroup.jsx";
 import TechMarquee from "./components/TechMarquee.jsx";
-import TiltCard from "./components/TiltCard.jsx";
+import { assertConsoleCitations } from "./lib/consoleIndex.js";
 import { portfolio } from "./data/portfolio.js";
 
 const navItems = [
   ["About", "about"],
   ["Skills", "skills"],
-  ["Certifications", "certifications"],
   ["Experience", "experience"],
   ["Projects", "projects"],
+  ["Certs", "certifications"],
   ["Education", "education"],
   ["Resume", "resume"],
   ["Contact", "contact"],
 ];
 
-const skillIcons = [Brain, Database, BarChart3, Cloud];
+const initials = portfolio.roles
+  .map((role) =>
+    role
+      .split(" ")
+      .map((word) => word[0])
+      .join(""),
+  )
+  .join(" · ");
 
 const staggerContainer = {
   hidden: {},
@@ -61,16 +56,23 @@ const fadeUp = {
   },
 };
 
-function Header() {
+function Header({ onOpenPalette }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [isDark, setIsDark] = useState(false);
   const manualActiveUntil = useRef(0);
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const dark = stored ? stored === "dark" : prefersDark;
+    // Must agree with the pre-paint script in index.html: light is the default,
+    // and only a stored "dark" flips it. Reading prefers-color-scheme here
+    // would re-introduce the theme flash that script exists to prevent.
+    let stored = null;
+    try {
+      stored = localStorage.getItem("theme");
+    } catch (error) {
+      stored = null;
+    }
+    const dark = stored === "dark";
     document.documentElement.classList.toggle("dark", dark);
     setIsDark(dark);
   }, []);
@@ -78,15 +80,17 @@ function Header() {
   const toggleTheme = () => {
     const next = !isDark;
     document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch (error) {
+      /* Preference simply will not persist. */
+    }
     setIsDark(next);
   };
 
   useEffect(() => {
     const sectionIds = navItems.map(([, id]) => id);
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
     let frameId = 0;
 
     const setFromHash = () => {
@@ -104,7 +108,7 @@ function Header() {
         return;
       }
 
-      const activationLine = window.innerHeight * 0.28;
+      const activationLine = window.innerHeight * 0.3;
       let current = sections[0];
 
       for (const section of sections) {
@@ -141,77 +145,104 @@ function Header() {
     };
   }, []);
 
-  const closeMenu = () => setIsOpen(false);
-
   const handleNavClick = (id) => {
     manualActiveUntil.current = performance.now() + 900;
     setActiveSection(id);
-    closeMenu();
+    setIsOpen(false);
   };
 
-  const navLinkClass = (id, isMobile = false) => {
-    const isActive = activeSection === id;
-    const base = isMobile
-      ? "rounded-md px-3 py-2 text-sm font-semibold transition"
-      : "rounded-full px-3 py-2 text-sm font-semibold transition";
-
-    return isActive
-      ? `${base} border border-clay/25 bg-clay/12 text-clay shadow-sm`
-      : `${base} text-graphite hover:bg-clay/10 hover:text-clay`;
-  };
+  const iconButtonClass =
+    "flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-moss/[0.22] text-ink transition hover:border-moss/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-pearl";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-moss/10 bg-pearl/92 backdrop-blur">
+    <header className="sticky top-0 z-[60] border-b border-moss/[0.16] bg-pearl/[0.86] backdrop-blur-[12px]">
       <nav
-        className="mx-auto flex min-h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8"
+        className="mx-auto flex min-h-[62px] w-full max-w-[1320px] items-center justify-between gap-4 px-[34px] narrow:px-5"
         aria-label="Primary navigation"
       >
-        <a href="#home" className="text-base font-semibold text-ink">
-          Jaswanth Mithireddy
+        <a href="#home" className="flex shrink-0 items-center gap-2.5">
+          <span className="flex h-[27px] w-[27px] items-center justify-center rounded-[7px] bg-gradient-to-br from-moss to-pine font-mono text-[12px] font-bold text-onaccent">
+            J
+          </span>
+          <span className="leading-tight">
+            <span className="block text-[14px] font-semibold text-ink">{portfolio.owner}</span>
+            <span className="block font-mono text-[11px] font-medium tracking-[0.08em] text-moss">
+              {initials}
+            </span>
+          </span>
         </a>
-        <div className="hidden max-w-[calc(100%-16rem)] items-center gap-1 overflow-x-auto rounded-full border border-moss/10 bg-surface/70 p-1 shadow-sm xl:flex">
+
+        <div className="hidden items-center gap-0.5 rounded-full border border-moss/[0.14] bg-panel2/50 p-[3px] wide:flex">
           {navItems.map(([label, id]) => (
             <a
               key={id}
               href={`#${id}`}
-              className={navLinkClass(id)}
               aria-current={activeSection === id ? "page" : undefined}
               onClick={() => handleNavClick(id)}
+              className={`rounded-full px-[13px] py-[7px] text-[12.5px] font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-moss ${
+                activeSection === id ? "bg-moss text-onaccent" : "text-ink/[0.62] hover:text-ink"
+              }`}
             >
               {label}
             </a>
           ))}
         </div>
-        <div className="flex items-center gap-2">
+
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-moss/15 text-ink transition hover:border-moss/35 hover:text-moss"
-            onClick={toggleTheme}
-            aria-label="Toggle dark mode"
+            onClick={onOpenPalette}
+            className="flex items-center gap-2.5 rounded-lg border border-moss/[0.22] bg-panel2/70 py-[7px] pl-3 pr-2.5 transition hover:border-moss/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-pearl"
+            aria-label="Search the portfolio"
           >
-            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            <Search aria-hidden="true" className="text-moss" size={13} />
+            <span className="hidden text-[12px] text-ink/50 wide:inline">Ask anything</span>
+            <kbd className="rounded border border-moss/30 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-moss">
+              ⌘K
+            </kbd>
           </button>
+
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-moss/15 text-ink xl:hidden"
+            className={iconButtonClass}
+            onClick={toggleTheme}
+            aria-label="Toggle colour theme"
+          >
+            {isDark ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+
+          <a
+            href="#contact"
+            onClick={() => handleNavClick("contact")}
+            className="hidden min-h-[38px] items-center rounded-lg bg-moss px-[15px] text-[12.5px] font-semibold text-onaccent transition hover:bg-moss2 focus:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-pearl wide:inline-flex"
+          >
+            Get in touch
+          </a>
+
+          <button
+            type="button"
+            className={`${iconButtonClass} wide:hidden`}
             onClick={() => setIsOpen((current) => !current)}
             aria-label="Toggle navigation"
             aria-expanded={isOpen}
           >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
+            {isOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </nav>
+
       {isOpen ? (
-        <div className="border-t border-moss/10 bg-pearl px-5 py-4 shadow-soft xl:hidden">
-          <div className="mx-auto grid max-w-7xl gap-2">
+        <div className="border-t border-moss/[0.14] bg-pearl px-5 py-4 wide:hidden">
+          <div className="mx-auto grid max-w-[1320px] gap-1">
             {navItems.map(([label, id]) => (
               <a
                 key={id}
                 href={`#${id}`}
-                className={navLinkClass(id, true)}
                 aria-current={activeSection === id ? "page" : undefined}
                 onClick={() => handleNavClick(id)}
+                className={`rounded-md px-3 py-2.5 text-sm font-medium transition ${
+                  activeSection === id ? "bg-moss text-onaccent" : "text-ink/[0.72] hover:bg-moss/10"
+                }`}
               >
                 {label}
               </a>
@@ -224,97 +255,78 @@ function Header() {
 }
 
 function Hero() {
+  const accent = portfolio.headlineAccent;
+  const lead = accent ? portfolio.headline.replace(accent, "").trim() : portfolio.headline;
+
   return (
-    <section id="home" className="hero-surface overflow-hidden border-b border-moss/10">
-      <div className="mx-auto grid min-h-[78vh] w-full max-w-7xl items-center gap-10 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:px-8 lg:py-20">
-        <motion.div
-          className="max-w-3xl"
-          variants={staggerContainer}
-          initial="hidden"
-          animate="show"
-        >
-          <motion.div variants={fadeUp} className="mb-5 flex flex-wrap items-center gap-2">
-            {portfolio.roles.map((role) => (
-              <Pill key={role} variant={role === "AI Engineer" ? "dark" : "default"}>
-                {role}
-              </Pill>
-            ))}
+    <section id="home" className="hero-surface relative overflow-hidden border-b border-moss/[0.12]">
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="relative mx-auto grid w-full max-w-[1320px] grid-cols-[0.92fr_1.08fr] items-center gap-[52px] px-[34px] pb-[68px] pt-[74px] stack:grid-cols-1 stack:gap-[38px] narrow:px-5 narrow:pb-[52px] narrow:pt-[52px]">
+        <motion.div variants={staggerContainer} initial="hidden" animate="show">
+          <motion.div variants={fadeUp} className="mb-5 flex flex-wrap items-center gap-3">
+            <p className="border-l-2 border-clay pl-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-moss">
+              {portfolio.heroEyebrow}
+            </p>
             <AvailabilityBadge availability={portfolio.contact.availability} />
           </motion.div>
+
           <motion.h1
             variants={fadeUp}
-            className="max-w-2xl font-display text-4xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+            className="font-display text-[66px] font-semibold leading-none tracking-[-0.032em] text-ink stack:text-[48px] narrow:text-[38px]"
           >
-            {portfolio.owner}
+            {lead} <span className="text-moss">{accent}</span>
           </motion.h1>
-          <motion.p variants={fadeUp} className="mt-3 text-sm font-semibold uppercase text-moss">
-            {portfolio.location} · <RotatingText items={portfolio.roles} />
-          </motion.p>
+
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-2xl text-xl leading-8 text-graphite sm:text-2xl sm:leading-9"
+            className="mt-6 max-w-[54ch] text-[17px] leading-[30px] text-muted2"
           >
-            {portfolio.headline}
+            {portfolio.heroSub}
           </motion.p>
-          <motion.p
-            variants={fadeUp}
-            className="mt-5 max-w-2xl leading-7 text-graphite sm:text-lg sm:leading-8"
-          >
-            {portfolio.summary}
-          </motion.p>
-          <motion.ul
-            variants={fadeUp}
-            className="mt-6 grid max-w-2xl gap-3 text-sm font-medium text-graphite md:grid-cols-3"
-          >
-            {portfolio.heroHighlights.map((highlight) => (
-              <li
-                key={highlight}
-                className="flex min-h-16 items-start gap-3 rounded-lg border border-moss/10 bg-surface/75 p-3 shadow-sm backdrop-blur"
-              >
-                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-clay" />
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </motion.ul>
-          <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
+
+          <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
             <a
               href="#projects"
-              className="inline-flex min-h-12 items-center justify-center rounded-md bg-pine px-6 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
+              className="inline-flex min-h-11 items-center rounded-lg bg-moss px-6 text-[13px] font-semibold text-onaccent transition hover:bg-moss2 focus:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-pearl"
             >
-              View Projects
+              View projects
             </a>
             <a
               href="#resume"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-moss/20 bg-surface px-6 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-moss/50 hover:text-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-moss/25 px-6 text-[13px] font-semibold text-ink transition hover:border-moss/50 hover:text-moss focus:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-pearl"
             >
-              <Download aria-hidden="true" size={18} />
-              Resume Download
+              <Download aria-hidden="true" size={16} />
+              Resume
             </a>
           </motion.div>
+
           <motion.div
             variants={fadeUp}
-            className="mt-8 grid max-w-2xl overflow-hidden rounded-lg border border-moss/15 bg-surface/80 shadow-sm backdrop-blur md:grid-cols-3"
+            className="mt-9 grid grid-cols-3 overflow-hidden rounded-[11px] border border-moss/[0.18] bg-surface/80 backdrop-blur narrow:grid-cols-1"
           >
-            {portfolio.metrics.map((metric) => (
+            {portfolio.heroMetrics.map((metric) => (
               <div
                 key={metric.label}
-                className="border-b border-moss/10 p-4 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
+                className="border-r border-moss/[0.14] px-4 py-3.5 last:border-r-0 narrow:border-b narrow:border-r-0 narrow:last:border-b-0"
               >
-                <AnimatedNumber value={metric.value} className="text-2xl font-semibold text-pine" />
-                <p className="mt-1 text-xs font-semibold uppercase leading-5 text-graphite">
+                <AnimatedNumber
+                  value={metric.value}
+                  className="font-display text-[26px] font-semibold text-ink"
+                />
+                <p className="mt-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-muted2">
                   {metric.label}
                 </p>
               </div>
             ))}
           </motion.div>
         </motion.div>
+
         <motion.div
-          className="lg:pl-4"
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, ease: "easeOut", delay: 0.25 }}
+          transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
         >
-          <DataSystemVisual />
+          <ConsoleHero />
         </motion.div>
       </div>
     </section>
@@ -323,15 +335,30 @@ function Hero() {
 
 function AboutSection() {
   return (
-    <Section id="about" eyebrow="About" title="Production-minded data and AI work">
-      <div className="grid gap-8 xl:grid-cols-[1.15fr_0.85fr]">
-        <div className="grid max-w-[65ch] gap-5 text-lg leading-8 text-graphite">
-          {portfolio.about.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+    <Section
+      id="about"
+      step="01"
+      eyebrow="about"
+      title="Most teams have data. Few have answers they trust."
+    >
+      <div className="grid gap-[34px] stack:grid-cols-1 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
+          <div className="grid max-w-[65ch] gap-5 text-[17px] leading-[31px] text-muted2">
+            <p className="text-graphite">{portfolio.summary}</p>
+            {portfolio.about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {portfolio.heroHighlights.map((highlight) => (
+              <MonoChip key={highlight} tone="quiet">
+                {highlight}
+              </MonoChip>
+            ))}
+          </div>
         </div>
         <motion.div
-          className="grid gap-4 sm:grid-cols-3 xl:grid-cols-1"
+          className="grid gap-4"
           variants={staggerContainer}
           initial="hidden"
           whileInView="show"
@@ -349,10 +376,19 @@ function AboutSection() {
 }
 
 function SkillsSection() {
+  const columnCount = portfolio.skills.reduce((total, group) => total + group.items.length, 0);
+
   return (
-    <Section id="skills" eyebrow="Technical Skills" title="Tools for reliable data products">
+    <Section
+      id="skills"
+      step="02"
+      eyebrow="capability schema"
+      title="Tools for reliable data products"
+      counter={`${portfolio.skills.length} domains · ${columnCount} columns`}
+      className="bg-linen"
+    >
       <motion.div
-        className="grid gap-5 lg:grid-cols-2"
+        className="grid gap-4 stack:grid-cols-1 lg:grid-cols-2"
         variants={staggerContainer}
         initial="hidden"
         whileInView="show"
@@ -360,38 +396,7 @@ function SkillsSection() {
       >
         {portfolio.skills.map((group, index) => (
           <motion.div key={group.title} variants={fadeUp}>
-            <SkillGroup
-              title={group.title}
-              items={group.items}
-              icon={skillIcons[index % skillIcons.length]}
-            />
-          </motion.div>
-        ))}
-      </motion.div>
-    </Section>
-  );
-}
-
-function CertificationsSection() {
-  return (
-    <Section
-      id="certifications"
-      eyebrow="Certifications"
-      title="Cloud, lakehouse, and AI credentials"
-      className="bg-linen/70"
-    >
-      <motion.div
-        className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
-        variants={staggerContainer}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        {portfolio.certifications.map((certification) => (
-          <motion.div key={certification.name} variants={fadeUp}>
-            <TiltCard className="h-full">
-              <CertificationCard certification={certification} />
-            </TiltCard>
+            <SkillGroup title={group.title} items={group.items} position={index + 1} />
           </motion.div>
         ))}
       </motion.div>
@@ -401,30 +406,22 @@ function CertificationsSection() {
 
 function ExperienceSection() {
   return (
-    <Section id="experience" eyebrow="Work Experience" title="Experience across the data stack">
+    <Section
+      id="experience"
+      step="03"
+      eyebrow="run log"
+      title="Experience across the data stack"
+      counter={`${portfolio.experience.length} runs · all succeeded`}
+    >
       <motion.div
-        className="grid gap-10"
+        className="grid gap-4"
         variants={staggerContainer}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.1 }}
       >
-        {portfolio.experience.map((item, index) => (
-          <motion.div
-            key={item.role}
-            variants={fadeUp}
-            className="relative grid grid-cols-[1.5rem_1fr] gap-4 sm:grid-cols-[2rem_1fr] sm:gap-6"
-          >
-            <div className="relative flex justify-center">
-              <span className="absolute top-1.5 h-3 w-3 rounded-full border-2 border-clay bg-surface" />
-              {index < portfolio.experience.length - 1 ? (
-                <span
-                  className="absolute left-1/2 top-5 w-px -translate-x-1/2 bg-moss/20"
-                  style={{ height: "calc(100% + 2.5rem)" }}
-                  aria-hidden="true"
-                />
-              ) : null}
-            </div>
+        {portfolio.experience.map((item) => (
+          <motion.div key={`${item.company}-${item.period}`} variants={fadeUp}>
             <ExperienceItem item={item} />
           </motion.div>
         ))}
@@ -447,30 +444,66 @@ function ProjectsSection() {
       : portfolio.projects.filter((project) => project.stack.includes(activeFilter));
 
   return (
-    <Section id="projects" eyebrow="Projects" title="Selected portfolio work" className="bg-linen/70">
-      <div className="mb-6 flex flex-wrap gap-2">
-        <Pill onClick={() => setActiveFilter("All")} isActive={activeFilter === "All"}>
+    <Section
+      id="projects"
+      step="04"
+      eyebrow="result set"
+      title="Selected portfolio work"
+      counter={`${filteredProjects.length} rows returned`}
+      className="bg-linen"
+    >
+      <div className="mb-[26px] flex flex-wrap items-center gap-[7px]">
+        <span className="mr-1 font-mono text-[11px] font-medium text-muted3">WHERE stack ⊇</span>
+        <FilterChip isActive={activeFilter === "All"} onClick={() => setActiveFilter("All")}>
           All
-        </Pill>
+        </FilterChip>
         {stackTags.map((tag) => (
-          <Pill key={tag} onClick={() => setActiveFilter(tag)} isActive={activeFilter === tag}>
+          <FilterChip
+            key={tag}
+            isActive={activeFilter === tag}
+            onClick={() => setActiveFilter(tag)}
+          >
             {tag}
-          </Pill>
+          </FilterChip>
         ))}
       </div>
       <motion.div
         key={activeFilter}
-        className="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3"
+        className="grid grid-cols-3 gap-4 stack:grid-cols-2 narrow:grid-cols-1"
         variants={staggerContainer}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.15 }}
       >
         {filteredProjects.map((project) => (
           <motion.div key={project.title} variants={fadeUp}>
-            <TiltCard className="h-full">
-              <ProjectCard project={project} />
-            </TiltCard>
+            <ProjectCard project={project} />
+          </motion.div>
+        ))}
+      </motion.div>
+    </Section>
+  );
+}
+
+function CertificationsSection() {
+  return (
+    <Section
+      id="certifications"
+      step="05"
+      eyebrow="credentials"
+      title="Cloud, lakehouse, and AI credentials"
+      counter={`${portfolio.certifications.length} verified`}
+    >
+      <motion.div
+        className="grid grid-cols-3 gap-4 stack:grid-cols-2 narrow:grid-cols-1"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.15 }}
+      >
+        {portfolio.certifications.map((certification) => (
+          <motion.div key={certification.name} variants={fadeUp}>
+            <CertificationCard certification={certification} />
           </motion.div>
         ))}
       </motion.div>
@@ -480,9 +513,15 @@ function ProjectsSection() {
 
 function EducationSection() {
   return (
-    <Section id="education" eyebrow="Education" title="Academic and technical foundation">
+    <Section
+      id="education"
+      step="06"
+      eyebrow="foundation"
+      title="Academic and technical foundation"
+      className="bg-linen"
+    >
       <motion.div
-        className="grid gap-5 md:grid-cols-2"
+        className="grid gap-4 stack:grid-cols-1 md:grid-cols-2"
         variants={staggerContainer}
         initial="hidden"
         whileInView="show"
@@ -492,16 +531,26 @@ function EducationSection() {
           <motion.article
             key={item.title}
             variants={fadeUp}
-            className="rounded-lg border border-moss/15 bg-surface p-6 shadow-soft"
+            className="rounded-[11px] border border-moss/[0.18] bg-surface p-[21px] transition duration-200 hover:-translate-y-1 hover:border-moss/50 hover:shadow-hover"
           >
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-md bg-linen text-moss">
-              <GraduationCap aria-hidden="true" size={22} strokeWidth={2} />
-            </div>
-            <p className="text-sm font-semibold text-moss">{item.institution}</p>
-            <h3 className="mt-2 text-xl font-semibold text-ink">{item.title}</h3>
-            <ul className="mt-4 grid gap-2 text-sm leading-6 text-graphite">
+            <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-moss/[0.1] text-moss">
+              <GraduationCap aria-hidden="true" size={20} strokeWidth={2} />
+            </span>
+            <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-muted3">
+              {item.institution}
+            </p>
+            <h3 className="mt-2 font-display text-[21px] font-semibold tracking-[-0.02em] text-ink">
+              {item.title}
+            </h3>
+            <ul className="mt-4 grid gap-2.5">
               {item.details.map((detail) => (
-                <li key={detail}>- {detail}</li>
+                <li key={detail} className="flex gap-[11px] text-[13.5px] leading-[22px] text-muted2">
+                  <span
+                    className="mt-2 h-[5px] w-[5px] shrink-0 rounded-full bg-moss"
+                    aria-hidden="true"
+                  />
+                  <span>{detail}</span>
+                </li>
               ))}
             </ul>
           </motion.article>
@@ -510,14 +559,18 @@ function EducationSection() {
           <motion.article
             key={honor.title}
             variants={fadeUp}
-            className="rounded-lg border border-moss/15 bg-surface p-6 shadow-soft"
+            className="rounded-[11px] border border-clay/[0.28] bg-gradient-to-br from-warm to-surface p-[21px] transition duration-200 hover:-translate-y-1 hover:border-clay/50 hover:shadow-hover"
           >
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-md bg-linen text-clay">
-              <Award aria-hidden="true" size={22} strokeWidth={2} />
-            </div>
-            <p className="text-sm font-semibold text-moss">{honor.issuer}</p>
-            <h3 className="mt-2 text-xl font-semibold text-ink">{honor.title}</h3>
-            <p className="mt-4 text-sm leading-6 text-graphite">{honor.detail}</p>
+            <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-clay/[0.12] text-clay">
+              <Award aria-hidden="true" size={20} strokeWidth={2} />
+            </span>
+            <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-muted3">
+              {honor.issuer}
+            </p>
+            <h3 className="mt-2 font-display text-[21px] font-semibold tracking-[-0.02em] text-ink">
+              {honor.title}
+            </h3>
+            <p className="mt-4 text-[13.5px] leading-[22px] text-muted2">{honor.detail}</p>
           </motion.article>
         ))}
       </motion.div>
@@ -529,25 +582,32 @@ function ResumeSection() {
   const resumeUrl = `${import.meta.env.BASE_URL}${portfolio.resume.fileName}`;
 
   return (
-    <Section id="resume" eyebrow="Resume Download" title="Resume summary">
-      <div className="rounded-lg border border-moss/15 bg-pine p-6 text-white shadow-soft sm:p-8">
-        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+    <Section id="resume" step="07" eyebrow="export" title="Download the résumé">
+      {/*
+        Deliberately exempt from theming: pinned light text on pine in both
+        modes keeps the primary call to action at full contrast.
+      */}
+      <div className="relative overflow-hidden rounded-[13px] border border-moss/25 bg-[linear-gradient(120deg,#12362f,#1b4940_68%)] p-[26px] sm:p-8">
+        <span
+          className="card-sweep pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-[linear-gradient(100deg,transparent,rgba(255,255,255,0.07),transparent)]"
+          aria-hidden="true"
+        />
+        <div className="relative grid gap-6 stack:grid-cols-1 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-white/10 text-white">
-              <FileText aria-hidden="true" size={24} strokeWidth={2} />
-            </div>
-            <h3 className="text-2xl font-semibold">{portfolio.resume.label}</h3>
-            <p className="mt-3 max-w-2xl leading-7 text-white/85">
+            <h3 className="font-display text-[30px] font-semibold tracking-[-0.025em] text-[#eaf2ee]">
+              {portfolio.resume.label}
+            </h3>
+            <p className="mt-3 max-w-2xl text-[15px] leading-[26px] text-white/[0.82]">
               {portfolio.resume.description}
             </p>
           </div>
           <a
             href={resumeUrl}
             download
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-white px-5 text-sm font-semibold text-pine transition hover:bg-linen focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-pine"
+            className="inline-flex min-h-11 items-center justify-center gap-2 justify-self-start rounded-lg bg-[#eaf2ee] px-5 text-[13px] font-semibold text-[#12362f] transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#12362f]"
           >
-            <Download aria-hidden="true" size={18} />
-            Download
+            <Download aria-hidden="true" size={16} />
+            Download PDF
           </a>
         </div>
       </div>
@@ -557,14 +617,14 @@ function ResumeSection() {
 
 function ContactSection() {
   return (
-    <Section id="contact" eyebrow="Contact" title={portfolio.contact.heading} className="bg-linen/70">
-      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+    <Section id="contact" step="08" eyebrow="connect" title={portfolio.contact.heading}>
+      <div className="grid gap-8 stack:grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <div className="max-w-2xl">
           <AvailabilityBadge availability={portfolio.contact.availability} className="mb-4" />
-          <p className="text-lg leading-8 text-graphite">{portfolio.contact.body}</p>
+          <p className="text-[16px] leading-[29px] text-muted2">{portfolio.contact.body}</p>
         </div>
         <motion.div
-          className="grid gap-4 md:grid-cols-3 lg:grid-cols-1"
+          className="grid gap-4"
           variants={staggerContainer}
           initial="hidden"
           whileInView="show"
@@ -582,26 +642,45 @@ function ContactSection() {
 }
 
 export default function App() {
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen((current) => !current);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (import.meta.env.DEV) assertConsoleCitations();
+  }, []);
+
   return (
     <div className="min-h-screen bg-pearl text-ink">
       <ScrollProgress />
-      <Header />
+      <Header onOpenPalette={() => setPaletteOpen(true)} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <main>
         <Hero />
+        <TechMarquee />
         <AboutSection />
         <SkillsSection />
-        <TechMarquee />
-        <CertificationsSection />
         <ExperienceSection />
         <ProjectsSection />
+        <CertificationsSection />
         <EducationSection />
         <ResumeSection />
         <ContactSection />
       </main>
-      <footer className="border-t border-moss/10 bg-pearl py-8">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 text-sm text-graphite sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>Copyright {new Date().getFullYear()} {portfolio.owner}</p>
-          <p>Data Science | Data Engineering | AI Engineering</p>
+      <footer className="bg-pearl py-8">
+        <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-2 px-[34px] font-mono text-[12px] text-muted3 narrow:flex-col narrow:items-start narrow:px-5">
+          <p>© {new Date().getFullYear()} {portfolio.owner}</p>
+          <p>Data Science · Data Engineering · AI Engineering</p>
         </div>
       </footer>
       <BackToTop />
