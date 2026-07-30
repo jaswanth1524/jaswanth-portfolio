@@ -2,6 +2,36 @@
 
 All notable changes to this portfolio project will be documented here.
 
+## 2026-07-28
+
+### Added — Lakehouse Console redesign (branch `feat/lakehouse-console`)
+
+- Rebuilt the hero around `ConsoleHero`, a scripted analytics console: a question types itself, an agent answers with real portfolio facts, and each answer carries citation chips that anchor to the section proving it. Four question/answer pairs cycle; all four are also clickable. There is deliberately no free-text input — the site is static, so a text field would imply inference that never happens.
+- Added `CommandPalette` (⌘K / Ctrl+K), searching a flat index built from `portfolio.js` — every project, role, certification, skill group and education entry, plus email / résumé / GitHub actions. Includes arrow-key navigation, Enter to activate, focus trap, focus restore, body scroll lock, and `role="dialog"` + `aria-modal`.
+- Added `MonoChip` and `FilterChip`, splitting the old dual-purpose `Pill` into a static chip and an `aria-pressed` filter button.
+- Added `src/lib/consoleIndex.js`: the palette search index plus `assertConsoleCitations()`, a dev-only guard warning when a console citation's `ref` stops resolving against the data file.
+- Added JetBrains Mono as the third typeface (system-telemetry voice: eyebrows, counters, chips, metadata) and loaded Inter, which was declared in `fontFamily.sans` but had never actually been fetched.
+- Added a pre-paint theme script in `index.html`, removing the flash of light theme for visitors who chose dark.
+
+### Changed
+
+- Expanded the colour token set in `src/index.css` — muted text ramp, `panel2`, `accent2`, `on-accent`, `warm`, `overlay` and `live` — all in the existing space-separated RGB channel format so `rgb(var(--color-x) / <alpha-value>)` keeps working. Six of the eight original tokens already matched the design exactly; only the three dark backgrounds were retuned.
+- Promoted shadows to themed CSS variables. `boxShadow.soft` was a hardcoded rgba that did not adapt in dark mode; it now resolves through a token.
+- Rebuilt the header: nav pill with a filled active item, ⌘K trigger, theme toggle, and the existing mobile drawer restyled and kept (the reference design has no mobile navigation at all below 1180px).
+- Restyled every card with a 3px category-coloured top edge, a 4px hover lift, and mono metadata rows. Experience became a two-column "run log" with a status rail.
+- Section headers gained `// NN · label` eyebrows and derived counters. All counters compute from the data — the reference design hardcoded `43 columns` where the real total is 33.
+- Reordered sections to match the design: hero, marquee, about, skills, experience, projects, certifications, education, résumé, contact.
+- Changed `portfolio.headline` to "I ship data systems that answer back." The hero now shows the design's shorter `heroSub` line; the original résumé summary keeps its wording in `portfolio.summary` and leads the About section rather than the hero. No existing copy was deleted.
+- The console's live region now announces only pairs the visitor explicitly picks. Announcing every auto-rotated pair would interrupt a screen reader roughly every ten seconds indefinitely.
+- Reworded console answer 1 from "Three." to "Three, across projects and engagements" — one of the three items is an engagement bullet, not a project entry, and its citation chip already pointed at `#experience`.
+- Theme now defaults to light and remembers the visitor's choice; `.dark` remains the override class.
+- Darkened light-theme `clay` and `muted3` so all sampled text clears 4.5:1 in both themes, including on the `linen` alternating sections.
+- Fixed a duplicate React key in the experience list (two roles share the title "Associate Data Scientist") and a Rules-of-Hooks violation in `AvailabilityBadge` where `useReducedMotion()` was called after an early return.
+
+### Removed
+
+- Deleted `DataSystemVisual`, `Pill`, `TiltCard`, and `RotatingText`; the redesign has no consumer for any of them.
+
 ## 2026-05-03
 
 ### Added

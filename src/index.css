@@ -2,15 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Colour tokens are stored as space-separated RGB channels so Tailwind can
+ * apply <alpha-value> through rgb(var(--color-x) / <alpha-value>).
+ * Light is the default theme; `.dark` on <html> is the override.
+ */
 :root {
   --color-ink: 23 32 27;
+  --color-graphite: 38 49 44;
+  --color-muted: 61 74 68;
+  --color-muted2: 91 103 95;
+  /* Tuned to clear 4.5:1 on the darkest light-theme ground (linen), not just white. */
+  --color-muted3: 101 111 104;
   --color-moss: 47 93 80;
+  --color-moss2: 18 54 47;
   --color-pine: 18 54 47;
-  --color-clay: 182 106 60;
+  --color-clay: 163 92 49;
   --color-linen: 247 243 236;
   --color-pearl: 255 253 248;
-  --color-graphite: 38 49 44;
   --color-surface: 255 255 255;
+  --color-panel2: 247 243 236;
+  --color-warm: 244 236 225;
+  --color-overlay: 23 32 27;
+  --color-on-accent: 255 255 255;
+  --color-live: 4 120 87;
+
+  --shadow-panel: 0 24px 60px rgba(23, 32, 27, 0.1);
+  --shadow-panel-xl: 0 30px 70px rgba(23, 32, 27, 0.16);
+  --shadow-panel-hover: 0 18px 38px rgba(23, 32, 27, 0.12);
 
   color: rgb(var(--color-ink));
   background: rgb(var(--color-pearl));
@@ -22,13 +41,26 @@
 
 .dark {
   --color-ink: 226 232 227;
+  --color-graphite: 199 207 200;
+  --color-muted: 168 179 172;
+  --color-muted2: 139 151 143;
+  --color-muted3: 122 135 128;
   --color-moss: 96 168 148;
+  --color-moss2: 127 209 184;
   --color-pine: 24 74 64;
   --color-clay: 214 138 92;
-  --color-linen: 22 28 25;
-  --color-pearl: 16 20 18;
-  --color-graphite: 199 207 200;
-  --color-surface: 32 40 36;
+  --color-linen: 10 14 12;
+  --color-pearl: 13 18 16;
+  --color-surface: 19 25 22;
+  --color-panel2: 32 40 36;
+  --color-warm: 26 21 18;
+  --color-overlay: 5 8 7;
+  --color-on-accent: 13 18 16;
+  --color-live: 52 211 153;
+
+  --shadow-panel: 0 34px 78px rgba(0, 0, 0, 0.48);
+  --shadow-panel-xl: 0 40px 90px rgba(0, 0, 0, 0.6);
+  --shadow-panel-hover: 0 20px 44px rgba(0, 0, 0, 0.42);
 }
 
 html {
@@ -38,8 +70,9 @@ html {
 body {
   min-width: 320px;
   margin: 0;
+  overflow-x: hidden;
   background: rgb(var(--color-pearl));
-  transition: background-color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 button,
@@ -47,24 +80,38 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+::selection {
+  background: rgb(var(--color-moss));
+  color: rgb(var(--color-on-accent));
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-pearl));
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: rgb(var(--color-panel2));
+}
+
+/* Hero ground: two accent washes over a fine engineering grid. */
 .hero-surface {
   background-color: rgb(var(--color-pearl));
   background-image:
-    linear-gradient(rgb(var(--color-moss) / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--color-moss) / 0.07) 1px, transparent 1px);
-  background-size: 42px 42px;
+    radial-gradient(1000px 480px at 78% 4%, rgb(var(--color-moss) / 0.14), transparent 62%),
+    radial-gradient(760px 420px at 6% 94%, rgb(var(--color-clay) / 0.1), transparent 60%);
 }
 
-.data-grid {
+.hero-grid {
   background-image:
-    linear-gradient(rgb(var(--color-moss) / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--color-moss) / 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-::selection {
-  background: rgb(var(--color-moss));
-  color: rgb(var(--color-pearl));
+    linear-gradient(rgb(var(--color-moss) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-moss) / 0.05) 1px, transparent 1px);
+  background-size: 46px 46px;
 }
 
 @keyframes marquee-scroll {
@@ -76,24 +123,88 @@ a {
   }
 }
 
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes card-sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .marquee-track {
-  animation: marquee-scroll 28s linear infinite;
+  animation: marquee-scroll 32s linear infinite;
 }
 
 .marquee-mask {
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 
+.console-caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+.card-sweep {
+  animation: card-sweep 6s ease-in-out infinite;
+}
+
+.dialog-in {
+  animation: dialog-in 0.16s ease-out;
+}
+
+/*
+ * Reduced motion: every looping decoration stops. The console's typing loop is
+ * disabled in JS (it renders the finished answer instead), so it is not listed
+ * here -- only the CSS-driven loops are.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .console-caret,
+  .pulse-ring,
+  .card-sweep,
+  .dialog-in {
+    animation: none !important;
+  }
+}
