@@ -4,7 +4,7 @@
 
 - `feat/resume-2026-refresh` is committed and pushed. Open a PR when ready: `gh pr create --base main --head feat/resume-2026-refresh`.
 - Decide whether the current role's company heading should stay `Palni Inc`. The site says Palni Inc with Marvell Technology named as the engagement; the downloadable PDF header says Marvell Technology directly. A visitor who reads both will notice. Changing it is a one-field edit in `experience[0].company`, but the console citation with `ref: "Palni Inc"` must change with it or `assertConsoleCitations()` will warn.
-- The project stack filter is now 35 chips across three rows. If it keeps growing, consider filtering by `category` (7 values) instead of `stack`, or capping the chip list to the N most common tags.
+- **The project stack filter has outgrown mobile.** 35 chips (was 32) wrap to three rows at 1280px, which is fine, but to roughly ten rows at 390px — a measured 422px block on an 844px viewport, so half a phone screen of filter chips sits above the first project card. Options: filter by `category` (7 values) instead of `stack`, cap the list to the N most common tags, or collapse it behind a "Filter" disclosure below `narrow`. The chips derive from `[...new Set(projects.flatMap(p => p.stack))].sort()` in `ProjectsSection` (`src/App.jsx`).
 
 ## Known issues
 

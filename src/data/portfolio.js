@@ -122,7 +122,7 @@ export const portfolio = {
   ],
   about: [
     "Most teams have data, dashboards, and models, but still struggle to get fast, reliable answers they can trust. I help turn complex data environments into production ML, RAG, agentic analytics, and BI systems that teams can actually use.",
-    "My recent work includes a context ontology layer spanning supply chain and finance — a timeline, an entity resolver, and MCP tools that opened governed data access to 500+ users — plus a Databricks Customer 360 integrating 8+ data sources, multi-agent workflows with Databricks Genie Text-to-SQL, demand forecasting models, RAG retrieval and validation pipelines, AWS Spark ETL processing 3M+ rows, Tableau KPI dashboards, and A/B testing frameworks.",
+    "My recent work includes a Databricks Customer 360 integrating 8+ data sources, multi-agent workflows with Databricks Genie Text-to-SQL, demand forecasting models, RAG retrieval and validation pipelines, AWS Spark ETL processing 3M+ rows, Tableau KPI dashboards, predictive modeling, and A/B testing frameworks.",
   ],
   techStack: [
     "Python",
