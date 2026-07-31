@@ -1,8 +1,28 @@
 # Handoff
 
-## Active work — Lakehouse Console redesign (2026-07-28)
+## Active work — resume refresh (2026-07-30)
 
-**Branch:** `feat/lakehouse-console`, cut from `main` @ `7d61bea`. Uncommitted; working tree holds the whole redesign.
+**Branch:** `feat/resume-2026-refresh`, cut from `main` @ `b5a3404`. Committed and pushed; no PR opened.
+
+**Source of truth:** the July 2026 resume, now at `public/Jaswanth_Mithireddy.pdf` (sha256 `4bf0642f663d0f6bbc7422046f47c283a204cc623c2060609dcb43745f6f516b`). The old May PDF was overwritten; the orphan `public/Jaswanth_Mithireddy_Profile.pdf` was deleted.
+
+**Scope:** `src/data/portfolio.js` is the only source file that changed. No component, config, or style edits.
+
+**Decisions made (with the owner):**
+
+- Current role keeps `company: "Palni Inc"`; only its `description` and `bullets` changed. Marvell Technology is named as the engagement, not the employer. The PDF says Marvell directly — a known, accepted mismatch, logged in `NEXT_STEPS.md`.
+- All 7 certifications stay. The resume lists 3 only because it is page-limited; the other 4 have live credential URLs, and console answer 3 ("four Databricks certifications") stays true.
+- ADEPT NLP Intern and Coding Ninjas stay, though the new resume dropped both.
+- New work landed as 6 bullets on the current role plus 2 new project cards (`Context Ontology Layer`, `Demand Forecasting Model`), both reusing existing categories.
+- `HTML`, `CSS`, `JavaScript`, `SAS` are on the resume but deliberately left out of `skills`.
+
+**Console fact-check (the standing rule after any metric change):** all four answers re-verified against the new resume. Answers 1–3 unchanged — every number still holds. Answer 4 rewritten to lead with the ontology layer and 500+ users, with a new `Context Ontology Layer` citation. `assertConsoleCitations()` returns `[]`.
+
+**Verification status:** production build clean; 31/33 ephemeral Playwright checks green. Both failures are non-defects — one probe bug (`text-transform: uppercase` means `innerText` returns `● RUNNING`) and one pre-existing 5px header overflow at 375px that reproduces identically on `main`.
+
+## Previous work — Lakehouse Console redesign (2026-07-28, merged via PR #6)
+
+**Branch:** `feat/lakehouse-console`, cut from `main` @ `7d61bea`. Merged into `main` via PR #6 (`b5a3404`); the local branch is stale and safe to delete.
 
 **Source of truth:** `~/Downloads/Advanced_Portfolio_UI_Concepts/` — `Handoff - Lakehouse Console.dc.html` is the written spec, `Portfolio - Lakehouse Console.dc.html` the interactive reference. The design was built against a byte-identical snapshot of `src/`, so it already accounts for Vox Terminal and DocRAG.
 

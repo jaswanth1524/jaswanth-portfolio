@@ -1,11 +1,21 @@
 # Next Steps
 
-## Immediate — Lakehouse Console branch
+## Immediate — resume refresh branch
 
-- Review `feat/lakehouse-console` in a browser, then commit and open a PR. Nothing on the branch has been committed yet.
+- `feat/resume-2026-refresh` is committed and pushed. Open a PR when ready: `gh pr create --base main --head feat/resume-2026-refresh`.
+- Decide whether the current role's company heading should stay `Palni Inc`. The site says Palni Inc with Marvell Technology named as the engagement; the downloadable PDF header says Marvell Technology directly. A visitor who reads both will notice. Changing it is a one-field edit in `experience[0].company`, but the console citation with `ref: "Palni Inc"` must change with it or `assertConsoleCitations()` will warn.
+- The project stack filter is now 35 chips across three rows. If it keeps growing, consider filtering by `category` (7 values) instead of `stack`, or capping the chip list to the N most common tags.
+
+## Known issues
+
+- **5px horizontal overflow at 375px.** The header's right-hand action group (`Ask anything` / ⌘K / theme toggle / `Get in touch`) pushes `scrollWidth` to 380 on a 375px viewport. Pre-existing — reproduces identically on `main` at `b5a3404`, so it predates the resume refresh. Fix is in `Header` in `src/App.jsx`: hide the "Get in touch" button or the ⌘K trigger below `narrow` (700px), which already hides the "Ask anything" label.
+
+## Standing maintenance
+
+- Re-check the four console answers in `portfolio.console` whenever a metric in `portfolio.js` changes. The dev-only `assertConsoleCitations()` guard catches renamed or deleted entities, but nothing validates the numbers inside the answer prose. Last full re-check: 2026-07-30 against the July 2026 resume.
+- Whenever the resume PDF is replaced, verify the served copy matches the source: `shasum -a 256 public/Jaswanth_Mithireddy.pdf` should equal the hash of the file you dropped in.
 - Decide whether light should stay the default. The design is dark-first and light is its derived theme, so first-time visitors currently see the derived side. Flipping it is a one-line change in `index.html`'s pre-paint script plus the matching fallback in `Header`.
-- Re-check the four console answers in `portfolio.consoleMeta`/`portfolio.console` whenever a metric in `portfolio.js` changes. The dev-only `assertConsoleCitations()` guard catches renamed or deleted entities, but nothing validates the numbers inside the answer prose.
-- Run Lighthouse against the production build and compare with the pre-redesign score. The JS bundle is 335 kB (107 kB gzipped), dominated by framer-motion.
+- Run Lighthouse against the production build and compare with the pre-redesign score. The JS bundle is 337 kB (107 kB gzipped), dominated by framer-motion.
 
 ## Deferred design questions
 

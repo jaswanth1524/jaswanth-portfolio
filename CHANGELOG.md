@@ -2,6 +2,27 @@
 
 All notable changes to this portfolio project will be documented here.
 
+## 2026-07-30
+
+### Changed — resume refresh (branch `feat/resume-2026-refresh`)
+
+- Replaced `public/Jaswanth_Mithireddy.pdf` with the July 2026 resume. The filename is unchanged, so `portfolio.resume.fileName` and the `import.meta.env.BASE_URL` join needed no edit. Served PDF verified byte-identical to the source (sha256 `4bf0642f…f516b`).
+- Rewrote `portfolio.summary` around the new professional summary: the Context Engineering initiative, 60% manual research cut, 40% forecast accuracy lift, and self-service access for 500+ users.
+- Expanded the current role (`experience[0]`) from 3 bullets to 6, adding the Context Engineering ontology layer (timeline, entity resolver, MCP tools, 500+ users on Power BI), the demand forecasting model (+40% accuracy), and the executive-facing agentic agents on Databricks Metric Views.
+- Swapped the third About metric tile from "60% manual research reduction" to "500+ users given governed self-service access". The 60% figure is still surfaced by the hero tiles, so nothing was lost.
+- Rewrote console answer 4 ("what has he built on databricks specifically?") to lead with the ontology layer and 500+ users, and added a citation chip pointing at the new Context Ontology Layer project. The other three answers were re-checked against the new resume and every number still holds, so they are unchanged.
+- Corrected "Marvell Technologies" to "Marvell Technology" in the two places it appeared. The current role's company heading deliberately stays `Palni Inc` with Marvell named as the engagement in the description — the downloadable PDF lists Marvell directly, which is a known and accepted difference.
+- Extended `skills` with `Deep learning`, `Fine-tuning`, `MLOps`, `Context engineering`, `MCP tools`, `Entity resolution`, `R`, `Java`, `Hadoop`, `Git`, `Power BI`, and `Excel` (33 → 45 columns). `HTML`, `CSS`, `JavaScript`, and `SAS` are on the resume but were deliberately left off as noise for the target roles.
+- Added `MCP` and `Power BI` to the marquee tech stack.
+
+### Added
+
+- Two project cards: **Context Ontology Layer** (Data and AI Platform) and **Demand Forecasting Model** (Data Science). Both reuse existing categories, so the `categoryAccent` map in `ProjectCard` needed no change. Projects went 8 → 10, and the stack filter gained three chips (`MCP`, `Power BI`, `Forecasting`).
+
+### Removed
+
+- Deleted `public/Jaswanth_Mithireddy_Profile.pdf`, an orphan from May 2026 that no code referenced.
+
 ## 2026-07-28
 
 ### Added — Lakehouse Console redesign (branch `feat/lakehouse-console`)

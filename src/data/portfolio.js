@@ -8,7 +8,7 @@ export const portfolio = {
   roles: ["Data Scientist", "Data Engineer", "AI Engineer"],
   // Résumé summary — rendered as the About lead.
   summary:
-    "Data Scientist with 3+ years of experience building and deploying machine learning, analytics, and LLM/RAG systems on Databricks and AWS. I turn messy, multi-source data into production ML and AI solutions that improve decision-making, reduce manual work, and support trusted reporting.",
+    "Data Scientist with 3+ years of experience delivering production machine learning, LLM-powered, and agentic AI solutions across Databricks and AWS. I led a Context Engineering initiative that built a cross-functional ontology layer, alongside RAG-based agent systems and executive-facing agents — cutting manual research by 60%, lifting forecast accuracy by 40%, and opening self-service enterprise data access to 500+ users.",
   // Shorter hero-only line specified by the design.
   heroSub:
     "Production LLM agents, RAG retrieval, and Databricks analytics — built so a business question gets a governed, cited answer in under ten seconds.",
@@ -33,8 +33,8 @@ export const portfolio = {
       label: "Data sources unified in a Databricks Customer 360",
     },
     {
-      value: "60%",
-      label: "Manual research reduction from a permit-query agent",
+      value: "500+",
+      label: "Users given governed self-service access to enterprise data",
     },
   ],
   /*
@@ -106,22 +106,23 @@ export const portfolio = {
     },
     {
       q: "what has he built on databricks specifically?",
-      a: "A Customer 360 unifying 8+ sources into governed self-service for 7+ finance, sales, and product stakeholders, and a multi-agent supervisor over Genie Text-to-SQL that cut manual SQL writing 20% — both on the Marvell Technologies engagement.",
+      a: "Mostly a context ontology layer across supply chain and finance — a timeline, an entity resolver, and MCP tools that opened governed Power BI access to 500+ users. On top of it: a Customer 360 unifying 8+ sources for 7+ stakeholders, and a multi-agent supervisor over Genie Text-to-SQL that cut manual SQL writing 20%. All on the Marvell Technology engagement.",
       ms: 341,
       cites: [
+        { label: "Context Ontology Layer", ref: "Context Ontology Layer", href: "#projects" },
         { label: "Databricks Customer 360", ref: "Databricks Customer 360", href: "#projects" },
-        { label: "Palni Inc · Santa Clara", ref: "Palni Inc", href: "#experience" },
         {
           label: "Genie Multi-Agent",
           ref: "Databricks Genie Multi-Agent Text-to-SQL",
           href: "#projects",
         },
+        { label: "Palni Inc · Santa Clara", ref: "Palni Inc", href: "#experience" },
       ],
     },
   ],
   about: [
     "Most teams have data, dashboards, and models, but still struggle to get fast, reliable answers they can trust. I help turn complex data environments into production ML, RAG, agentic analytics, and BI systems that teams can actually use.",
-    "My recent work includes a Databricks Customer 360 integrating 8+ data sources, multi-agent workflows with Databricks Genie Text-to-SQL, RAG retrieval and validation pipelines, AWS Spark ETL processing 3M+ rows, Tableau KPI dashboards, predictive modeling, and A/B testing frameworks.",
+    "My recent work includes a context ontology layer spanning supply chain and finance — a timeline, an entity resolver, and MCP tools that opened governed data access to 500+ users — plus a Databricks Customer 360 integrating 8+ data sources, multi-agent workflows with Databricks Genie Text-to-SQL, demand forecasting models, RAG retrieval and validation pipelines, AWS Spark ETL processing 3M+ rows, Tableau KPI dashboards, and A/B testing frameworks.",
   ],
   techStack: [
     "Python",
@@ -130,11 +131,13 @@ export const portfolio = {
     "AWS",
     "Spark",
     "LangChain",
+    "MCP",
     "PyTorch",
     "TensorFlow",
     "scikit-learn",
     "XGBoost",
     "Tableau",
+    "Power BI",
     "Redshift",
   ],
   skills: [
@@ -146,6 +149,9 @@ export const portfolio = {
         "Time series forecasting",
         "Predictive modeling",
         "A/B testing",
+        "Deep learning",
+        "Fine-tuning",
+        "MLOps",
         "scikit-learn",
         "XGBoost",
         "TensorFlow",
@@ -164,6 +170,9 @@ export const portfolio = {
         "Re-ranking",
         "LLM evaluation",
         "AI agents",
+        "Context engineering",
+        "MCP tools",
+        "Entity resolution",
       ],
     },
     {
@@ -171,24 +180,30 @@ export const portfolio = {
       items: [
         "Python",
         "SQL",
+        "R",
+        "Java",
         "Spark ETL",
+        "Hadoop",
         "Databricks",
         "AWS",
         "Redshift",
         "Indexing",
         "Caching",
         "Pipeline optimization",
+        "Git",
       ],
     },
     {
       title: "Analytics and BI",
       items: [
         "Tableau dashboards",
+        "Power BI",
         "KPI design",
         "SQL optimization",
         "Experiment analysis",
         "Statistical analysis",
         "Compliance reporting",
+        "Excel",
       ],
     },
   ],
@@ -280,11 +295,14 @@ export const portfolio = {
       period: "October 2025 - Present",
       location: "Santa Clara, California, United States",
       description:
-        "Delivering Databricks and AI-agent analytics for the Marvell Technologies project, unifying multi-source semiconductor business data into governed self-service insights.",
+        "Leading a Context Engineering initiative for the Marvell Technology engagement, turning multi-source semiconductor business data into a governed context ontology that ML models, AI agents, and executive reporting all read from.",
       bullets: [
-        "Built a Databricks Customer 360 by integrating 8+ data sources, enabling secure self-service insights for 7+ finance, sales, and product stakeholders.",
-        "Shipped a multi-agent supervisor orchestrating Databricks Genie Text-to-SQL and domain tools, routing queries correctly and reducing manual SQL writing by 20%.",
-        "Tuned RAG retrieval and validation with chunking and re-ranking, boosting query and compliance accuracy by 45% while cutting runtime by 30%.",
+        "Spearheaded a Context Engineering initiative, architecting a context ontology layer across supply chain, finance, and other business units that powers a timeline, an entity resolver, and MCP tools giving 500+ users access to Power BI dashboards.",
+        "Built a demand forecasting model on compute resource allocation data, improving forecast accuracy by 40% and enabling capacity and inventory planning ahead of demand shifts.",
+        "Designed executive-facing agentic AI agents on Databricks Metric Views with supply chain and finance partners, streamlining reporting around agreed key performance metrics.",
+        "Delivered a Databricks Customer 360 on that ontology layer, unifying 8+ data sources into secure self-service insights for 7+ stakeholders org-wide.",
+        "Shipped a multi-agent supervisor orchestrating Databricks Genie Text-to-SQL and domain tools, routing queries to the right data source and reducing manual SQL writing by 20%.",
+        "Tuned end-to-end RAG retrieval and validation with chunking and re-ranking, boosting query and compliance accuracy by 45% while cutting runtime by 30%.",
       ],
     },
     {
@@ -376,6 +394,28 @@ export const portfolio = {
       ],
       stack: ["RAG", "FastAPI", "React", "Qdrant", "Vector search", "Reranking"],
       links: { repo: "https://github.com/jaswanth1524/retrieval-ai-platform" },
+    },
+    {
+      title: "Context Ontology Layer",
+      category: "Data and AI Platform",
+      description:
+        "Cross-functional context layer that gives models, agents, and dashboards one shared definition of the business — entities, relationships, and history resolved across supply chain, finance, and other units.",
+      outcomes: [
+        "Opened governed Power BI dashboard access to 500+ users through MCP tools.",
+        "Powers a timeline and an entity resolver that downstream agents and executive reporting both read from.",
+      ],
+      stack: ["Databricks", "MCP", "Power BI", "Governance", "SQL"],
+    },
+    {
+      title: "Demand Forecasting Model",
+      category: "Data Science",
+      description:
+        "Machine learning forecast over compute resource allocation data, built so capacity and inventory planning can move ahead of demand shifts instead of reacting to them.",
+      outcomes: [
+        "Improved forecast accuracy by 40%.",
+        "Fed capacity and inventory planning decisions directly.",
+      ],
+      stack: ["Python", "Forecasting", "Predictive modeling", "Statistical analysis", "Databricks"],
     },
     {
       title: "Databricks Customer 360",

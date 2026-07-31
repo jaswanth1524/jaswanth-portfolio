@@ -11,7 +11,16 @@
 
 ## Current State
 
-### Lakehouse Console redesign — branch `feat/lakehouse-console` (2026-07-28)
+### Resume refresh — branch `feat/resume-2026-refresh` (2026-07-30)
+
+- The site's content layer now matches the July 2026 resume. `src/data/portfolio.js` is the only source file that changed; no component was touched.
+- The served resume PDF is the new one. `public/Jaswanth_Mithireddy.pdf` and the built `dist/` copy both hash to `4bf0642f663d0f6bbc7422046f47c283a204cc623c2060609dcb43745f6f516b`, matching the source file. The orphan `public/Jaswanth_Mithireddy_Profile.pdf` was deleted.
+- New material on the site: the Context Engineering ontology layer (timeline, entity resolver, MCP tools, 500+ users on Power BI), a demand forecasting model (+40% accuracy), and executive-facing agentic agents on Databricks Metric Views. These appear as six bullets on the current role and two new project cards.
+- Content decisions, confirmed with the owner: all 7 certifications stay (the resume lists 3 because it is page-limited; the other 4 have live credential URLs); the ADEPT NLP Intern and Coding Ninjas roles stay even though the resume dropped them; the current role's company heading stays `Palni Inc` with Marvell Technology named as the engagement.
+- Counters all re-derive correctly: 4 domains · 45 columns, 6 runs, 10 rows returned, 7 verified.
+- Verified with an ephemeral Playwright probe: 31/33 checks green. The two failures were a probe bug (CSS `text-transform: uppercase` makes `innerText` return `● RUNNING`, not `● running`) and a pre-existing 5px header overflow at 375px that reproduces identically on `main`.
+
+### Lakehouse Console redesign — branch `feat/lakehouse-console` (2026-07-28) — merged
 
 - The approved design handoff in `~/Downloads/Advanced_Portfolio_UI_Concepts/` has been ported in full. The site now opens on a scripted analytics console instead of a static hero; skills read as a capability schema, experience as a run log, projects as a result set with a `WHERE stack ⊇` filter.
 - All copy still lives in `src/data/portfolio.js`, which gained `console`, `consoleMeta`, `heroMetrics`, `heroEyebrow`, `headlineAccent`, `heroSub`, and a `tier` field on each certification.
@@ -19,7 +28,7 @@
 - Section order changed to match the design: hero, marquee, about, skills, experience, projects, certifications, education, résumé, contact.
 - Theme defaults to light and persists the visitor's choice under the existing `theme` localStorage key; dark is a fully tokenized override.
 - Verified with an ephemeral Playwright probe: 37/37 behavioural checks and a 18-sample WCAG contrast sweep, all green. See "Verification" below.
-- Not yet merged to `main`; no commits made on the branch.
+- Merged to `main` via PR #6 (`b5a3404`).
 
 ### Baseline
 
